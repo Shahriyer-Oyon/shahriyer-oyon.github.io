@@ -1,0 +1,4 @@
+design,nangate45_area_units,critical_delay_ns,target_ns,meets_target
+Baseline,580.678,1.7653,2.0,yes
+Shared,522.956,2.4189,2.0,no
+Shared with gate upsizing,523.754,1.9831,2.0,yes
