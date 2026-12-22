@@ -168,7 +168,18 @@ main{overflow:clip}
 @media(max-width:580px){.hello{font-size:26px;margin-bottom:12px}.hello:before{width:32px}.crest,.crest.srsb{width:79px;height:65px;margin:0 0 12px 12px}.crest img,.crest.nsu img{height:55px;max-width:94%}.crest.srsb img{height:63px}.timeline h3{font-size:21px}.timeline-date{font-size:10px;letter-spacing:.045em}.career>div:first-child:after{width:23%;opacity:.25}.career h2{max-width:85%}#about:before{background-size:auto 50%,cover;opacity:.16}#research:before,.expertise-section:before{background-size:76% auto,cover}}
 @media(max-width:760px){.menu-toggle,.theme-toggle{min-width:44px;min-height:44px}.contact-panel a{overflow-wrap:anywhere}dialog{max-width:96vw;max-height:90dvh}button,a{touch-action:manipulation}.wrap>*{min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,*::before{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-.viewport img,.metacover img,.profile img,.portrait-frame img{height:auto}</style></head>
+.viewport img,.metacover img,.profile img,.portrait-frame img{height:auto}</style><style>
+#analytics-consent[hidden],#analytics-settings[hidden]{display:none!important}
+#analytics-consent{position:fixed;z-index:1000;inset:auto 16px 16px auto;width:min(410px,calc(100% - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:20px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:16px;box-shadow:0 12px 40px #0005;font-size:14px;line-height:1.55}
+#analytics-consent p{margin:8px 0 14px}#analytics-consent a{text-decoration:underline;color:inherit}
+#analytics-consent strong{font-size:17px}
+#analytics-consent .consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#analytics-consent button{font:inherit;font-weight:600;min-height:44px;background:transparent;color:inherit;border:1px solid var(--border);border-radius:8px;padding:8px;cursor:pointer}
+#analytics-consent button:focus-visible,#analytics-settings:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#analytics-settings{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px}
+.analytics-footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+</style>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="read-progress" aria-hidden="true"></div>
@@ -254,7 +265,7 @@ main{overflow:clip}
 <section id="contact" class="section wrap">
 <div class="contact-panel"><div class="contact-content"><p class="eyebrow">CONTACT · DUISBURG, GERMANY</p><h2>Get in <em>touch</em></h2><p>For research collaborations, engineering opportunities or questions about my projects, you can reach me here.</p><div class="contact-actions"><a class="button outline" href="https://www.linkedin.com/in/md-shahriyer-rahaman-oyon-89b3b4250/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="button outline" href="https://github.com/Shahriyer-Oyon" target="_blank" rel="noopener noreferrer">GitHub</a></div></div><address><a href="mailto:md.oyon@stud.uni-due.de"><small>University email</small>md.oyon@stud.uni-due.de</a><a href="mailto:shahriyerrahaman2016@gmail.com"><small>Personal email</small>shahriyerrahaman2016@gmail.com</a><a href="tel:+491772595321"><small>Phone · Germany</small>+49 177 259 5321</a></address></div></section>
 </main>
-<footer><div class="wrap footer-inner"><a href="#home" class="brand"><span class="brand-mark">SO</span><span class="brand-name">SHAHRIYER <small>RAHAMAN OYON</small></span></a><span>© <span id="year">2026</span> Shahriyer Rahaman Oyon</span><a href="#home" class="text-link">Back to top</a></div></footer>
+<footer><div class="wrap footer-inner"><a href="#home" class="brand"><span class="brand-mark">SO</span><span class="brand-name">SHAHRIYER <small>RAHAMAN OYON</small></span></a><span>© <span id="year">2026</span> Shahriyer Rahaman Oyon</span><div class="analytics-footer"><a href="privacy.html" class="text-link">Privacy</a><button type="button" id="analytics-settings" aria-controls="analytics-consent" aria-expanded="false" hidden>Analytics settings</button><a href="#home" class="text-link">Back to top</a></div></div></footer>
 <dialog id="project-dialog" aria-labelledby="modal-heading"><div class="dialog-inner"><button class="dialog-close icon-button" aria-label="Close case study">×</button><p class="eyebrow" id="modal-category"></p><h2 id="modal-heading"></h2><p class="modal-intro" id="modal-intro"></p><div class="share"><a target="_blank" rel="noopener" id="permalink">Open project in new tab ↗</a><button id="copylink">Copy project link</button><input readonly aria-label="Direct project link" hidden></div><div id="modal-details"></div><button class="button outline" id="modal-close-bottom">Close case study</button></div></dialog>
 <script>const files={"assets/ezzy.png": "ezzy.png", "assets/youth.png": "shadow-youth-parliament.webp", "assets/srsb.jpg": "srsb.jpg", "assets/nsu.svg": "nsu.svg", "assets/award-1.png": "semiconductor-fabrication.webp", "assets/scout.png": "scouting.webp", "assets/alu-results.csv": "alu-results.csv", "assets/gz-032228.png": "gz-032228.png", "assets/gz-033518.png": "gz-033518.png", "assets/gz-032542.png": "gz-032542.png", "assets/cell-a.png": "cell-a.png", "assets/ude.svg": "ude.svg", "assets/award-2.png": "ieee-day-ambassador.webp", "assets/absorbance.png": "absorbance.png", "assets/gz-033121.png": "gz-033121.png", "assets/gz-034712.png": "gz-034712.png", "assets/gz-033137.png": "gz-033137.png", "assets/cell-b.png": "cell-b.png", "assets/sweep-low.png": "sweep-low.png", "assets/sweep-high.png": "sweep-high.png", "assets/oyon.jpg": "shahriyer-rahaman-oyon.jpg", "assets/favicon.png": "favicon.png", "assets/cawab.png": "cawab-appreciation.webp", "Oyon_CV.pdf": "Oyon_CV.pdf"};function fileURL(key){return files[key]}
 const root=document.documentElement;
@@ -395,5 +406,11 @@ function compareALU(){
   out.innerHTML='<div>Mapped area <b>'+area.toFixed(3)+' units</b></div><div class="rail"><i style="width:'+area/6+'%"></i></div><div>Critical path <b>'+time.toFixed(4)+' ns</b></div><div class="rail timing"><i style="width:'+time*40+'%;background:'+(gap<0?'#e49865':'var(--accent)')+'"></i></div><p>'+['The original ALU is the fastest of the three.','Sharing logic saves the most area, but increases delay.','Upsizing one NOR gate brings the shared ALU back within budget while keeping the area 9.8% below baseline.'][i]+' <strong>'+Math.abs(gap).toFixed(4)+' ns '+(gap<0?'over':'under')+' the 2 ns limit.</strong></p>';
  });modes[2].click()
 }
-</script></body>
+</script><aside id="analytics-consent" role="region" aria-label="Optional analytics preferences" hidden>
+<strong>Optional analytics</strong>
+<p>With your permission, Google Analytics uses cookies to measure visits, research interactions and file-link clicks. Google may process data outside the EEA. Declining does not affect access. Change your choice anytime in the footer. <a href="privacy.html">Privacy notice</a>.</p>
+<div class="consent-actions"><button type="button" id="analytics-reject">Reject analytics</button><button type="button" id="analytics-accept">Accept analytics</button></div>
+</aside>
+<script src="analytics.js" defer></script>
+</body>
 </html>
