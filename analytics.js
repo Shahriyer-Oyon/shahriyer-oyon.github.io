@@ -1,7 +1,7 @@
 /* Optional analytics: no Google script or analytics storage before opt-in. */
 (() => {
   'use strict';
-  const ID = 'REPLACE_WITH_MEASUREMENT_ID';
+  const ID = 'G-GVKN5PPX6F';
   if (!/^G-[A-Z0-9]+$/.test(ID) || location.hostname !== 'shahriyer-oyon.github.io') return;
   const KEY = 'oyon-analytics-consent-v1';
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
@@ -82,6 +82,7 @@
     saveChoice(choice);
     panel.hidden = true;
     settings.setAttribute('aria-expanded','false');
+    if (panel.contains(document.activeElement)) settings.focus({preventScroll:true});
     if (choice === 'granted') { activate(); return; }
     window['ga-disable-' + ID] = true;
     if (observer) observer.disconnect();
@@ -128,8 +129,17 @@
       event('outbound_click',{destination_domain:url.hostname});
     }
   }, true);
+  window.addEventListener('storage', e => {
+    if (e.key === KEY && readChoice() !== 'granted' && active) {
+      window['ga-disable-' + ID] = true;
+      active = false;
+      observer?.disconnect();
+      clearCookies();
+      location.reload();
+    }
+  });
   const choice = readChoice();
   if (choice === 'granted') activate();
   else if (choice === 'denied') { window['ga-disable-' + ID] = true; clearCookies(); }
-  else { panel.hidden = false; settings.setAttribute('aria-expanded','true'); }
+  else { clearCookies(); panel.hidden = false; settings.setAttribute('aria-expanded','true'); }
 })();
