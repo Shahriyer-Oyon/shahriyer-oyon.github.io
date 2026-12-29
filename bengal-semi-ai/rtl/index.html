@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bengal Semi AI · Design Studio</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap top"><div class="brand"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><g fill="#2558ed"><path d="M3 3h20C36 3 37 15 29 19c10 5 5 16-6 16H3l6-8h14c4 0 4-5 0-5H11l5-7h7c4 0 4-5 0-5H3z"/><path d="M3 14h9L3 26z"/></g></svg>Bengal Semi <b>AI</b></div><i class="divide"></i><span class="crumb">Design Studio</span><div class="push"></div><button id="gallery" data-icon="layers" class="quiet">Layouts</button><button id="guide" class="quiet" data-icon="book">Guide</button><button class="btn" id="export" data-icon="download">Export ZIP</button></div></header>
+<main class="wrap"><p><a href="../">← INT4 layout explorer</a> · <a href="../NOTICE.txt">Nangate library notice</a></p>
+<div class="intro"><div><h1>Inverse design</h1><p>Generate Verilog from a description, a truth table or examples.</p></div><div class="status" id="state" aria-live="polite"></div></div>
+<div class="grid">
+<section class="panel left"><div class="sectionHead"><span data-icon="settings">Requirements</span><button aria-label="Reset to full adder" title="Reset to full adder" class="quiet icon" id="reset" data-icon="reset"></button></div>
+<div class="pad">
+<div class="segment" id="modes"><button data-mode="prompt">Prompt</button><button data-mode="table">Truth table</button><button data-mode="pairs">I/O pairs</button></div>
+<div id="prompt">
+<div class="row"><label for="request">Circuit description</label><button class="link" id="supported">Supported blocks</button></div>
+<textarea id="request" spellcheck="false" maxlength="400"></textarea>
+<div class="caption">Try an example</div><div class="examples"><button>8-bit ALU</button><button>4-bit multiplier</button><button>8-bit counter</button><button>8-bit FIFO</button><button>Detect 1011</button></div>
+</div>
+<div id="table" hidden><div class="row"><label>Inputs <select id="inN" aria-label="Inputs"></select></label><label>Outputs <select id="outN" aria-label="Outputs"></select></label></div>
+<p class="hint">Tap output bits to set the desired result.</p><div id="truth"></div></div>
+<div id="pairs" hidden><div class="row"><label for="pairtext">Examples · A, B, Y</label><label><select aria-label="Bit width" id="width"></select></label></div><textarea spellcheck="false" id="pairtext" maxlength="6000"></textarea><p class="hint">One row per example. Use unsigned decimal values. Results wrap at the chosen width.</p></div>
+<div class="opt"><label>Optimization goal</label><div class="goals"><button data-goal="size" data-icon="cube">Fewer gates</button><button data-goal="depth" data-icon="speed">Less depth</button></div></div>
+<div role="alert" id="error" hidden></div>
+<button class="btn run" data-icon="spark" id="generate">Generate design</button>
+</div></section>
+<section class="panel right"><nav id="tabs"><button data-tab="schematic" data-icon="network">Schematic</button><button data-tab="verilog" data-icon="code">Verilog</button><button data-tab="testbench" data-icon="file">Testbench</button><button data-tab="tests" data-icon="check">Tests</button></nav>
+<div class="result" id="schematic"><div class="preview"><div class="bar"><strong id="title"></strong><button class="pass" id="passed" data-icon="check"></button></div>
+<div id="diagram"></div>
+<div class="bottom"><div class="legend"><i></i>High <i></i>Low</div><button id="level" class="link" hidden>Gate view</button><div class="zoom"><button class="icon" aria-label="Zoom out" id="minus" data-icon="minus"></button><span id="scale"></span><button class="icon" aria-label="Zoom in" id="plus" data-icon="plus"></button><button class="icon" aria-label="Fit to view" id="fit" data-icon="fit"></button></div></div></div>
+<div id="clockbar" hidden><span id="edge"></span><button class="link" id="restart">Restart</button><button id="tick" class="btn">Clock +1</button></div><div id="signals"></div></div>
+<div id="viewer" class="result" hidden><div id="filebar"></div><div id="contents"></div></div>
+<div id="metrics"></div>
+</section>
+</div><section id="notes" hidden></section>
+<div id="physicalLink"><button class="link" id="openphysical" data-icon="layers">Explore routed layouts</button><span>4 GDSII examples · Nangate45</span></div>
+<footer><span data-icon="chip">Bengal Semi AI &nbsp; / &nbsp; v0.2</span><span>Local RTL generation · Clocked & combinational</span></footer>
+</main>
+<dialog id="help"><div class="sectionHead"><span data-icon="book">Studio guide</span><button aria-label="Close guide" id="close" class="icon quiet" data-icon="x"></button></div><article>
+<h3>শুরু করো</h3><p>Prompt থেকে একটি ব্লক বেছে নাও অথবা Truth table-এ আউটপুট বদলাও। I/O pairs-এ প্রতি লাইনে A, B আর কাঙ্ক্ষিত Y লেখো। Generate design চাপলে সার্কিট, Verilog ও টেস্ট তৈরি হবে। Export ZIP থেকে ফাইলগুলো নিয়ে WSL-এ <code>bash run.sh</code> চালাও।</p>
+<h3>Supported prompts</h3><p>Select an example to load it. Change the width to 1–16 bits. Add optional limits like <code>8-bit adder, max depth 8, max gates 70</code>. These apply to primitive gates before synthesis. Use the block names shown. The parser accepts simple phrases, not arbitrary prose or physical constraints.</p><div id="library" class="examples"></div>
+<h3>How inverse design works</h3><p><b>Truth table</b> covers every input combination for 1–6 inputs and 1–4 outputs. The engine tries XOR polynomials, sums of products and several Shannon decompositions.</p>
+<p><b>I/O pairs</b> searches a bounded set of formulas with up to two operations using +, −, AND, OR, XOR, shifts by 1 or 2 and selected constants. A match can be ambiguous. Try the suggested distinguishing input with your own answer.</p>
+<p><b>Optimization</b> ranks generated candidates by primitive count or longest gate path. Adder-based blocks switch between ripple and parallel prefix architectures. Fixed blocks may be unchanged. No global optimum is guaranteed.</p>
+<h3>Read the results</h3><p>Change inputs below the schematic to inspect signals. Zoom and drag larger diagrams. Browser tests compare the gate network with the specified behavior or selected formula. The ZIP includes RTL, a self-checking testbench, vectors and a Yosys synthesis script. Install Icarus Verilog and Yosys for external checks.</p>
+<p><b>Clocked circuits</b> use a rising edge with synchronous active-high reset. Select an example and use Clock +1. Register files read the previous value. The FIFO holds four words. The FSM recognizes overlapping patterns of 2–12 bits. Optimization buttons apply only to combinational search.</p>
+<p><b>Language support</b> includes a small English, বাংলা and Banglish intent classifier that suggests a block for unfamiliar phrases. Review its suggestion before generating. Exact prompts use the parser. Only stated supported capabilities are implemented.</p>
+<p><b>Layouts</b> shows four precomputed physical runs. It is separate from the current design. Use the offline kit for new combinational GDSII files. The process is educational, without foundry signoff.</p>
+</article></dialog>
+<dialog id="physical"><div class="sectionHead"><span data-icon="layers">Routed layouts</span><button class="icon quiet" data-icon="x" id="closePhy" aria-label="Close layouts"></button></div>
+<div class="phyScroll"><p class="hint">Four precomputed Nangate45 examples. Your current design stays unchanged until you choose Load example.</p>
+<div class="physgrid"><div><div id="chipplot"></div><div id="filters"><label><input type="checkbox" checked value="base"> Device</label><label><input type="checkbox" checked value="lower"> M1–3</label><label><input type="checkbox" checked value="upper"> M4–10</label></div></div>
+<div><select id="physicalList" aria-label="Physical example"><option value="inferred">I/O pairs · 8-bit sum</option><option value="truth">Truth table · Full adder</option><option value="ripple">8-bit adder · Ripple</option><option value="prefix">8-bit adder · Prefix</option></select>
+<div id="readout"></div>
+<div class="phyactions"><button id="loadDesign" class="quiet">Load example</button><a id="getGds" class="btn">Save GDSII</a></div>
+</div></div>
+<p class="hint">28 × 28 µm die. Timing uses extracted parasitics at the typical corner with a 1 ns budget. Power uses assumed activity. The area metric excludes filler cells. Formal checks cover the routed logic. No transistor LVS or fabrication signoff.</p>
+</div></dialog>
+<script src="assist.js"></script><script src="clock.js"></script><script src="engine.js"></script><script src="diagram.js"></script><script src="app.js"></script><script src="physical.js"></script>
+</body></html>

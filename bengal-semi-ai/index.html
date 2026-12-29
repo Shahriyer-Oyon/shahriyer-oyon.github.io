@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bengal Semi AI · INT4 Layout Explorer</title><meta name="description" content="Compare signed INT4 dot-product architectures for edge inference. Explore routed GDSII layouts, predicted timing and verification reports."><link rel="stylesheet" href="screen.css"></head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><svg width="35" height="35" viewBox="0 0 38 38" fill="#2458ed" aria-hidden="true"><path d="M3 3h20C36 3 37 15 29 19c10 5 5 16-6 16H3l6-8h14c4 0 4-5 0-5H11l5-7h7c4 0 4-5 0-5H3zM3 14h9L3 26z"/></svg>Bengal Semi <b>AI</b></a>
+<div class="tabs"><a class="active" href="./">Layout explorer</a><a href="rtl/">RTL studio</a><button id="model">Model report</button></div><a class="github" href="https://github.com/Shahriyer-Oyon/shahriyer-oyon.github.io/tree/main/bengal-semi-ai">GitHub ↗</a></nav></header>
+<main class="wrap">
+<div class="heading"><div><div class="eyebrow">EDGE INFERENCE &nbsp; / &nbsp; SIGNED INT4</div><h1>Dot product designer</h1></div><div class="actions"><button id="bundle" disabled>Design ZIP</button><button class="primary" id="gds" disabled><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Download GDS</button></div></div>
+<div class="grid">
+<section class="panel"><div class="top"><h2><svg viewBox="0 0 20 20"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Requirements</h2><button class="link" id="reset">Reset</button></div>
+<form id="constraints">
+<fieldset><legend>Parallel lanes</legend><div class="lanes" id="lanes"></div></fieldset>
+<label>Maximum delay <span class="unit">ns</span><input id="delay" type="number" step="any" min=".001" value="1.00" required></label>
+<div class="pair"><label>Cell area <span class="unit">µm²</span><input type="number" id="area" placeholder="No limit" min=".001" step="any"></label><label>Power <span class="unit">µW</span><input id="power" type="number" placeholder="No limit" min=".001" step="any"></label></div>
+<label>Optimize for<select id="goal"><option value="0">Lowest delay</option><option value="1">Smallest cell area</option><option value="2">Lowest power</option></select></label>
+<button class="primary wide" type="submit">Find best layout <span>→</span></button>
+<div id="summary" aria-live="polite"></div></form></section>
+<section class="panel viewer"><div class="top"><h2><svg viewBox="0 0 20 20"><path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>Physical layout</h2><span class="tech">Nangate45 · GDSII</span></div>
+<div class="stage"><canvas id="canvas" aria-label="Routed layout, drag to pan"></canvas><div id="loading" role="status">Reading GDS…</div><div class="overlay" id="stamp"></div><div class="tools"><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
+<div class="layers"><label><input id="base" type="checkbox" checked>Devices</label><label><input id="low" type="checkbox" checked>M1–M3</label><label><input id="high" type="checkbox" checked>Upper metals</label><span id="dim"></span></div>
+<div class="metrics" id="metrics"></div></section>
+</div>
+<section class="panel bottom"><div class="top"><h2>Architecture comparison</h2><button id="evidence" class="link">Verification details ↗</button></div>
+<div class="scroll"><table><thead><tr><th>Architecture</th><th>Delay · ns</th><th>Cell area · µm²</th><th>Power · µW</th><th>Budget</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="foot">Select an architecture to inspect its layout. Bold values come from the physical design flow. Predictions exclude all runs at the selected lane count.</p></section>
+<section class="panel bottom"><div class="top"><h2>Test an input vector</h2><button class="link" id="random">Randomize</button></div><div class="probe"><div id="vectors"></div><div><small>Signed result</small><strong id="answer" aria-live="polite"></strong><small id="range"></small></div></div><p class="foot">Arithmetic preview in your browser. Lane 0 occupies the least significant four bits. Independent RTL tests are in the design ZIP.</p></section>
+<footer><strong>Research layouts · FreePDK45</strong><p>Choose from 19 pre-routed compute blocks. The RTL studio generates custom Verilog separately. Manufacturing requires a target process, chip integration and foundry signoff.</p><p>Open Cell Library developed by Nangate. <a href="NOTICE.txt">Library notice</a> · <a href="Apache-2.0.txt">Platform license</a> · <a href="validation.csv" download>Validation CSV</a></p></footer>
+</main><dialog id="modal"><div class="top"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="body"></div></dialog>
+<script src="catalog.js"></script><script src="reader.js"></script><script src="explore.js"></script></body></html>
