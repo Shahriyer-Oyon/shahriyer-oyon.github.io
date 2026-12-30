@@ -208,7 +208,7 @@ a.arrow-round:hover{background:#a5d0b1;color:#0b2a21}
 .contact-bangla{color:#a37759;font-size:10px;letter-spacing:0}
 .site-footer{background:#061512;color:#9cb2a3;padding:43px max(32px,calc((100% - 1220px)/2)) 18px}
 .footer-main{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:28px;padding-bottom:35px}
-.footer-brand .brand-copy strong{color:#f0f3e9}.footer-brand .brand-copy small{color:#7a9183}
+.footer-brand img{width:220px;height:auto;max-height:76px}
 .footer-main>p{max-width:330px;font-size:10px;line-height:1.8;color:#81998a}
 .footer-links{display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .footer-links a{font-size:9px;color:#a8bcad;font-weight:700}.footer-links a:hover{color:#fff}
@@ -259,7 +259,7 @@ a.arrow-round:hover{background:#a5d0b1;color:#0b2a21}
 @media(max-width:560px){
   .topline{font-size:7px;letter-spacing:1.1px}
   .nav-shell,.section-shell,.trust-inner{width:calc(100% - 34px)}
-  .brand img{width:39px;height:39px}.brand-copy strong{font-size:16px}.brand-copy small{font-size:7px}
+  .brand img{width:180px;height:auto;max-height:63px}
   .hero{padding-top:49px}.hero h1{font-size:clamp(44px,12vw,61px);letter-spacing:-3.3px;margin:22px 0 18px}
   .hero-lead{font-size:14px}.hero-bangla{font-size:12px}
   .hero-actions{gap:10px}.button{padding:13px 14px;font-size:10px;gap:10px}

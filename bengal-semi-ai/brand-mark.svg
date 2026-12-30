@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d503a"/><stop offset="1" stop-color="#061c1a"/></linearGradient></defs>
-<rect x="13" y="13" width="102" height="102" rx="25" fill="url(#g)" stroke="#1b7954" stroke-width="2"/>
-<rect x="22" y="22" width="84" height="84" rx="18" fill="none" stroke="#b98258" stroke-opacity=".85" stroke-width="1.5"/>
-<g stroke="#c68e62" stroke-width="3" stroke-linecap="round"><path d="M39 5v8M59 5v8M79 5v8M99 5v8M39 115v8M59 115v8M79 115v8M99 115v8M5 39h8M5 59h8M5 79h8M5 99h8M115 39h8M115 59h8M115 79h8M115 99h8"/></g>
-<path d="m54 34 17 5 11 14-7 12 9 10-10 13-9 12-13-7-8-13-12-5 4-14-7-10 10-12-1-8z" fill="#2b9567" stroke="#a3d1b3" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M41 54c10 3 11 11 20 13s14-2 22 8M43 71c8-1 13 7 21 8s13-2 18 4M58 37c-2 10 5 13 9 20" fill="none" stroke="#d2e7d6" stroke-width="2" stroke-linecap="round"/>
-<circle cx="68" cy="57" r="6.5" fill="#df5553" stroke="#f4b4a1" stroke-width="1.5"/>
-<path d="M31 94c10-4 17-3 24 0 8 4 17 4 27-1" fill="none" stroke="#80c6a3" stroke-width="2" stroke-linecap="round"/>
-<path d="M35 32h12M81 32h12M35 96h12M81 96h12" stroke="#ca9467" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+<rect x="12" y="12" width="104" height="104" rx="25" fill="#071c1a" stroke="#b98258" stroke-width="2"/>
+<path d="M37 33h54l12 12v38l-12 12H37L25 83V45z" fill="none" stroke="#c99565" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="#c99565" stroke-width="3" stroke-linecap="round"><path d="M42 20v11M64 17v14M86 20v11M42 97v11M64 97v14M86 97v11M17 45h11M17 64h11M17 83h11M100 45h11M100 64h11M100 83h11"/></g>
+<circle cx="69" cy="51" r="18" fill="#d71920"/>
+<path d="M65 37 53 73h27L65 37Z" fill="#d9e7d6" stroke="#b98258" stroke-width="1"/>
+<path d="M22 75c18-14 30-10 42-4s22 9 40-3" fill="none" stroke="#2aa16b" stroke-width="8" stroke-linecap="round"/>
+<path d="M21 88c18-14 29-8 43-2s24 6 43-4" fill="none" stroke="#79c69a" stroke-width="3" stroke-linecap="round"/>
+<path d="M30 101h68" stroke="#d71920" stroke-width="3" stroke-linecap="round"/>
 </svg>
