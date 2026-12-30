@@ -310,3 +310,10 @@ a.arrow-round:hover{background:#a5d0b1;color:#0b2a21}
   .footer-legal{font-size:7px;gap:9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.brand img{width:50px;height:50px;object-fit:contain;background:#051811;border-radius:11px}
+.footer-brand img{width:56px;height:56px}
+.footer-brand .brand-copy strong{color:#fff}
+.footer-brand .brand-copy small{color:#afc7bb}
+@media(max-width:760px){.brand img{width:42px;height:42px}.site-header .brand-copy small{display:none}}
+@media(max-width:420px){.site-header .brand-copy{display:none}}
