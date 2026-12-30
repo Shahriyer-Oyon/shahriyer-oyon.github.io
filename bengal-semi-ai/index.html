@@ -1,28 +1,291 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bengal Semi AI · INT4 Layout Explorer</title><meta name="description" content="Compare signed INT4 dot-product architectures for edge inference. Explore routed GDSII layouts, predicted timing and verification reports."><link rel="stylesheet" href="screen.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c1a">
+  <meta name="description" content="Bengal Semi is an emerging semiconductor initiative rooted in Bangladesh, building pathways across semiconductor learning, practical labs, AI-assisted chip design and engineering careers.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bengal Semi — From Bangladesh, toward the future of silicon">
+  <meta property="og:description" content="A long-term vision for semiconductor learning, engineering, research and innovation rooted in Bangladesh.">
+  <meta property="og:image" content="../shahriyer-rahaman-oyon.jpg">
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="company.css">
+  <title>Bengal Semi — Engineering Bangladesh's semiconductor future</title>
+</head>
 <body>
-<header><nav class="wrap"><a class="brand" href="./"><svg width="35" height="35" viewBox="0 0 38 38" fill="#2458ed" aria-hidden="true"><path d="M3 3h20C36 3 37 15 29 19c10 5 5 16-6 16H3l6-8h14c4 0 4-5 0-5H11l5-7h7c4 0 4-5 0-5H3zM3 14h9L3 26z"/></svg>Bengal Semi <b>AI</b></a>
-<div class="tabs"><a class="active" href="./">Layout explorer</a><a href="rtl/">RTL studio</a><button id="model">Model report</button></div><a class="github" href="https://github.com/Shahriyer-Oyon/shahriyer-oyon.github.io/tree/main/bengal-semi-ai">GitHub ↗</a></nav></header>
-<main class="wrap">
-<div class="heading"><div><div class="eyebrow">EDGE INFERENCE &nbsp; / &nbsp; SIGNED INT4</div><h1>Dot product designer</h1></div><div class="actions"><button id="bundle" disabled>Design ZIP</button><button class="primary" id="gds" disabled><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Download GDS</button></div></div>
-<div class="grid">
-<section class="panel"><div class="top"><h2><svg viewBox="0 0 20 20"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>Requirements</h2><button class="link" id="reset">Reset</button></div>
-<form id="constraints">
-<fieldset><legend>Parallel lanes</legend><div class="lanes" id="lanes"></div></fieldset>
-<label>Maximum delay <span class="unit">ns</span><input id="delay" type="number" step="any" min=".001" value="1.00" required></label>
-<div class="pair"><label>Cell area <span class="unit">µm²</span><input type="number" id="area" placeholder="No limit" min=".001" step="any"></label><label>Power <span class="unit">µW</span><input id="power" type="number" placeholder="No limit" min=".001" step="any"></label></div>
-<label>Optimize for<select id="goal"><option value="0">Lowest delay</option><option value="1">Smallest cell area</option><option value="2">Lowest power</option></select></label>
-<button class="primary wide" type="submit">Find best layout <span>→</span></button>
-<div id="summary" aria-live="polite"></div></form></section>
-<section class="panel viewer"><div class="top"><h2><svg viewBox="0 0 20 20"><path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>Physical layout</h2><span class="tech">Nangate45 · GDSII</span></div>
-<div class="stage"><canvas id="canvas" aria-label="Routed layout, drag to pan"></canvas><div id="loading" role="status">Reading GDS…</div><div class="overlay" id="stamp"></div><div class="tools"><button id="minus" aria-label="Zoom out">−</button><span id="zoom">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
-<div class="layers"><label><input id="base" type="checkbox" checked>Devices</label><label><input id="low" type="checkbox" checked>M1–M3</label><label><input id="high" type="checkbox" checked>Upper metals</label><span id="dim"></span></div>
-<div class="metrics" id="metrics"></div></section>
-</div>
-<section class="panel bottom"><div class="top"><h2>Architecture comparison</h2><button id="evidence" class="link">Verification details ↗</button></div>
-<div class="scroll"><table><thead><tr><th>Architecture</th><th>Delay · ns</th><th>Cell area · µm²</th><th>Power · µW</th><th>Budget</th></tr></thead><tbody id="results"></tbody></table></div>
-<p class="foot">Select an architecture to inspect its layout. Bold values come from the physical design flow. Predictions exclude all runs at the selected lane count.</p></section>
-<section class="panel bottom"><div class="top"><h2>Test an input vector</h2><button class="link" id="random">Randomize</button></div><div class="probe"><div id="vectors"></div><div><small>Signed result</small><strong id="answer" aria-live="polite"></strong><small id="range"></small></div></div><p class="foot">Arithmetic preview in your browser. Lane 0 occupies the least significant four bits. Independent RTL tests are in the design ZIP.</p></section>
-<footer><strong>Research layouts · FreePDK45</strong><p>Choose from 19 pre-routed compute blocks. The RTL studio generates custom Verilog separately. Manufacturing requires a target process, chip integration and foundry signoff.</p><p>Open Cell Library developed by Nangate. <a href="NOTICE.txt">Library notice</a> · <a href="Apache-2.0.txt">Platform license</a> · <a href="validation.csv" download>Validation CSV</a></p></footer>
-</main><dialog id="modal"><div class="top"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="body"></div></dialog>
-<script src="catalog.js"></script><script src="reader.js"></script><script src="explore.js"></script></body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline"><span class="topline-dot"></span> AN EMERGING SEMICONDUCTOR INITIATIVE <span class="topline-divider">/</span> ROOTED IN BANGLADESH</div>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="Bengal Semi home">
+        <img src="brand-mark.svg" alt="" width="44" height="44">
+        <span class="brand-copy"><strong>BENGAL <em>SEMI</em></strong><small>ENGINEERING THE NEXT FRONTIER</small></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#roadmap">Our journey</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="platform/">Explore AI <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> BANGLADESH • SEMICONDUCTOR • INNOVATION</div>
+        <h1>From our roots,<br>toward the future<br>of <span class="headline-accent">silicon.</span></h1>
+        <p class="hero-lead">A new generation of semiconductor learning, engineering and AI-assisted design—built with a distinctly Bangladeshi ambition and a global outlook.</p>
+        <p class="hero-bangla">বাংলাদেশের মেধা, ঐতিহ্য ও উদ্ভাবনী শক্তিকে সেমিকন্ডাক্টর প্রযুক্তির ভবিষ্যতের সঙ্গে যুক্ত করার এক দীর্ঘমেয়াদি উদ্যোগ।</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="platform/">Explore Bengal Semi AI <span>↗</span></a>
+          <a class="button button-quiet" href="#ecosystem">Discover our vision <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-mark">✳</span><span>Independent initiative today.<br><b>Semiconductor company vision for tomorrow.</b></span></div>
+      </div>
+      <div class="hero-art-wrap" aria-label="Bengal Semi brand illustration: a semiconductor chip, flowing river lines and a Bangladesh-inspired map motif" role="img">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-label label-top"><span class="label-pip"></span> SILICON / BANGLA</div>
+        <div class="art-label label-bottom">ROOTED IN HERITAGE <span>·</span> BUILT FOR TOMORROW</div>
+        <svg class="hero-art" viewBox="0 0 640 610" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="chipFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123f35"/><stop offset="1" stop-color="#081e20"/></linearGradient>
+            <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bd4c3"/><stop offset=".52" stop-color="#49a78d"/><stop offset="1" stop-color="#e0a16c"/></linearGradient>
+            <radialGradient id="glow"><stop stop-color="#2a9777" stop-opacity=".35"/><stop offset="1" stop-color="#2a9777" stop-opacity="0"/></radialGradient>
+            <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9ad3c5" opacity=".22"/></pattern>
+          </defs>
+          <circle cx="320" cy="305" r="255" fill="url(#glow)"/>
+          <circle cx="320" cy="305" r="226" fill="none" stroke="#477c69" stroke-opacity=".27" stroke-dasharray="2 12"/>
+          <circle cx="320" cy="305" r="195" fill="none" stroke="#b37c50" stroke-opacity=".25" stroke-dasharray="3 9"/>
+          <g opacity=".55" stroke="#69ad94" fill="none" stroke-width="2">
+            <path d="M75 180h75v-34h58M507 120h-48v42h-42M71 407h80v-34h56M561 415h-72v-43h-37"/>
+            <path d="M106 260h36v-28h41M520 260h-33v26h-42M165 510v-46h40v-25M476 505v-41h-34v-25"/>
+            <circle cx="208" cy="146" r="4" fill="#69ad94"/><circle cx="417" cy="162" r="4" fill="#69ad94"/><circle cx="207" cy="373" r="4" fill="#69ad94"/><circle cx="451" cy="372" r="4" fill="#69ad94"/>
+          </g>
+          <g transform="translate(137 117)">
+            <rect x="0" y="0" width="366" height="366" rx="40" fill="#071b1c" stroke="#4d856e" stroke-width="2"/>
+            <rect x="14" y="14" width="338" height="338" rx="31" fill="url(#chipFill)" stroke="#b17b50" stroke-opacity=".7" stroke-width="1.5"/>
+            <rect x="28" y="28" width="310" height="310" rx="23" fill="url(#dots)" opacity=".8"/>
+            <g stroke="#c58d5b" stroke-width="4" stroke-linecap="round" opacity=".9">
+              <path d="M68 -2v-18M112 -2v-18M156 -2v-18M200 -2v-18M244 -2v-18M288 -2v-18M68 368v18M112 368v18M156 368v18M200 368v18M244 368v18M288 368v18"/>
+              <path d="M-2 68h-18M-2 112h-18M-2 156h-18M-2 200h-18M-2 244h-18M-2 288h-18M368 68h18M368 112h18M368 156h18M368 200h18M368 244h18M368 288h18"/>
+            </g>
+            <g transform="translate(79 75)">
+              <path d="M77 12 111 27 131 57 119 78 132 96 114 120 102 152 77 165 61 149 49 129 30 119 39 98 21 81 31 58 26 38 53 24Z" fill="#167a52" stroke="#86c5a4" stroke-width="2"/>
+              <path d="M48 38c15 12 21 7 28 20s-2 17 10 27 20 8 24 24" fill="none" stroke="#c8e3cf" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 79c15 5 18 18 33 23s24-5 38 3" fill="none" stroke="#8bd4c3" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M77 13c-5 19 2 28 15 37s6 18 5 29" fill="none" stroke="#9bd9c7" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="96" cy="59" r="9" fill="#d94a4f" stroke="#f2b0a7" stroke-width="2"/>
+              <circle cx="96" cy="59" r="17" fill="none" stroke="#d94a4f" stroke-opacity=".35" stroke-width="1.5"/>
+            </g>
+            <g fill="#d59b68" opacity=".9">
+              <path d="M46 42h17v3H46zM301 42h17v3h-17zM46 321h17v3H46zM301 321h17v3h-17z"/>
+            </g>
+            <text x="183" y="281" text-anchor="middle" fill="#d9e8dc" font-family="Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="3">BENGAL SEMI</text>
+            <text x="183" y="302" text-anchor="middle" fill="#8dbba6" font-family="DM Sans, sans-serif" font-size="9" letter-spacing="2.2">BANGLADESH • SILICON FUTURE</text>
+          </g>
+          <g fill="none" stroke="url(#river)" stroke-linecap="round">
+            <path d="M42 345c66-73 103-45 153-15s93 48 137 8 88-56 127-22 75 40 136-9" stroke-width="5" opacity=".68"/>
+            <path d="M29 378c72-64 118-23 169 4s82 27 124-3 89-58 131-25 88 34 150-19" stroke-width="2.4" opacity=".62"/>
+            <path d="M68 312c57-49 90-18 134 8 41 24 67 34 111 7" stroke-width="1.6" opacity=".48"/>
+          </g>
+          <g fill="#dca06d">
+            <circle cx="79" cy="180" r="3"/><circle cx="561" cy="415" r="3"/><circle cx="476" cy="505" r="2.5"/>
+          </g>
+        </svg>
+        <div class="floating-chip floating-one"><span class="mini-grid"></span><span><b>AI + RTL</b><small>Design exploration</small></span></div>
+        <div class="floating-chip floating-two"><span class="mini-river">≈</span><span><b>BD → WORLD</b><small>Local roots, global reach</small></span></div>
+      </div>
+      <div class="hero-bottomline"><span>01 — OUR PURPOSE</span><span>LEARN <i>·</i> DESIGN <i>·</i> BUILD <i>·</i> ADVANCE</span><span>EST. AS AN INITIATIVE · 2026</span></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Guiding principles">
+      <div class="trust-inner"><span>ENGINEERING FIRST</span><b>✳</b><span>OPEN LEARNING</span><b>✳</b><span>REPRODUCIBLE WORK</span><b>✳</b><span>BANGLADESH ROOTED</span><b>✳</b><span>GLOBAL OUTLOOK</span></div>
+    </section>
+
+    <section class="section-shell about-section" id="about">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> 01 / ABOUT BENGAL SEMI</div><h2>Our heritage gives us<br><span class="serif-accent">our direction.</span></h2></div>
+        <p class="heading-aside">A future-facing initiative inspired by the place we call home.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p class="dropcap">Bangladesh has always known how to make things—with skill, patience and imagination. From the detail of terracotta and pottery to the patterns of nakshi kantha, from the movement of the Padma, Meghna and Jamuna to a history shaped by resilience, our heritage is full of engineering ideas in its own way.</p>
+          <p>Bengal Semi takes inspiration from those roots and looks forward. We want to help more people in Bangladesh understand semiconductor technology, practise real engineering workflows, explore research ideas and build the confidence to contribute to the global hardware industry.</p>
+          <p class="about-bangla">আমাদের অনুপ্রেরণা বাংলাদেশের মাটি, নদী, কারুশিল্প ও মানুষের সৃজনশীলতা। আমাদের লক্ষ্য—এই শিকড়কে সঙ্গে নিয়ে ভবিষ্যতের প্রযুক্তি নির্মাণে এগিয়ে যাওয়া।</p>
+        </div>
+        <div class="purpose-panel">
+          <div class="purpose-item"><span class="purpose-no">A</span><div><h3>Our mission</h3><p>Create accessible pathways from semiconductor fundamentals to practical projects, meaningful research and evidence-based engineering skills.</p></div></div>
+          <div class="purpose-divider"></div>
+          <div class="purpose-item"><span class="purpose-no">B</span><div><h3>Our vision</h3><p>Grow into a Bangladesh-rooted semiconductor company and innovation ecosystem that develops talent, tools and globally relevant engineering work.</p></div></div>
+          <div class="purpose-foot"><span class="purpose-dot"></span> A long-term ambition, built one practical step at a time.</div>
+        </div>
+      </div>
+      <div class="heritage-row">
+        <div class="heritage-card"><span class="heritage-symbol">✳</span><div><b>Terracotta & craft</b><small>Care in every detail</small></div></div>
+        <div class="heritage-card"><span class="heritage-symbol river-symbol">≈</span><div><b>Rivers of Bengal</b><small>Ideas that keep moving</small></div></div>
+        <div class="heritage-card"><span class="heritage-symbol map-symbol">◈</span><div><b>Our land & history</b><small>Identity with purpose</small></div></div>
+        <div class="heritage-card"><span class="heritage-symbol flag-symbol">●</span><div><b>Red & green</b><small>Rooted in Bangladesh</small></div></div>
+      </div>
+    </section>
+
+    <section class="ecosystem-section" id="ecosystem">
+      <div class="section-shell">
+        <div class="section-heading section-heading-light">
+          <div><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> 02 / THE BENGAL SEMI ECOSYSTEM</div><h2>One vision.<br><span class="serif-accent">Five connected paths.</span></h2></div>
+          <p class="heading-aside">Each division has a clear role. Together, they form a pathway from learning to real-world contribution.</p>
+        </div>
+        <div class="division-grid">
+          <article class="division-card division-academy">
+            <div class="division-top"><span class="division-index">01</span><span class="status status-roadmap">ROADMAP</span></div>
+            <div class="division-icon icon-academy"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 17 19-9 19 9-19 9zM12 21v11c7 6 17 6 24 0V21M43 18v13"/></svg></div>
+            <h3>Bengal Semi <em>Academy</em></h3>
+            <p>A structured learning platform for semiconductor fundamentals, digital logic, Verilog HDL, VLSI design and physical design concepts.</p>
+            <div class="division-bottom"><span>LEARN WITH CLARITY</span><span class="arrow-round">↗</span></div>
+          </article>
+          <article class="division-card division-labs">
+            <div class="division-top"><span class="division-index">02</span><span class="status status-roadmap">ROADMAP</span></div>
+            <div class="division-icon icon-labs"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 7h12M21 7v13L10 38a3 3 0 0 0 3 4h22a3 3 0 0 0 3-4L27 20V7M15 31h18M19 26h10"/></svg></div>
+            <h3>Bengal Semi <em>Labs</em></h3>
+            <p>Practical engineering projects spanning RTL design, verification, chip-design workflows, embedded systems and intelligent hardware.</p>
+            <div class="division-bottom"><span>LEARN BY BUILDING</span><span class="arrow-round">↗</span></div>
+          </article>
+          <article class="division-card division-ai">
+            <div class="division-top"><span class="division-index">03</span><span class="status status-live"><span></span> LIVE · RESEARCH</span></div>
+            <div class="division-icon icon-ai"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="11" width="26" height="26" rx="5"/><path d="M18 18h12v12H18zM18 3v8M30 3v8M18 37v8M30 37v8M3 18h8M3 30h8M37 18h8M37 30h8"/></svg></div>
+            <h3>Bengal Semi <em>AI</em></h3>
+            <p>Our first public platform: AI-assisted architecture exploration, Verilog generation and research-oriented physical design experiments.</p>
+            <div class="division-bottom"><span>EXPLORE THE PLATFORM</span><a class="arrow-round" href="platform/" aria-label="Open Bengal Semi AI">↗</a></div>
+          </article>
+          <article class="division-card division-portfolio">
+            <div class="division-top"><span class="division-index">04</span><span class="status status-roadmap">ROADMAP</span></div>
+            <div class="division-icon icon-portfolio"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="32" height="35" rx="4"/><path d="M17 17h14M17 24h14M17 31h9"/></svg></div>
+            <h3>Bengal Semi <em>Portfolio</em></h3>
+            <p>A place to document engineering skills, project evidence, research progress and reproducible work—not just a list of claims.</p>
+            <div class="division-bottom"><span>SHOW THE WORK</span><span class="arrow-round">↗</span></div>
+          </article>
+          <article class="division-card division-careers">
+            <div class="division-top"><span class="division-index">05</span><span class="status status-roadmap">ROADMAP</span></div>
+            <div class="division-icon icon-careers"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="15" r="8"/><path d="M5 41c1-9 7-14 15-14s14 5 15 14M34 14h10M39 9v10"/></svg></div>
+            <h3>Bengal Semi <em>Careers</em></h3>
+            <p>Interview preparation, career roadmaps and guidance to help aspiring engineers navigate semiconductor and hardware careers.</p>
+            <div class="division-bottom"><span>PREPARE FOR WHAT'S NEXT</span><span class="arrow-round">↗</span></div>
+          </article>
+        </div>
+        <p class="ecosystem-note"><span class="note-star">✳</span> Academy, Labs, Portfolio and Careers are part of the planned ecosystem and will be introduced in stages. Bengal Semi AI is the current public-facing project.</p>
+      </div>
+    </section>
+
+    <section class="platform-section section-shell">
+      <div class="platform-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> 03 / OUR FIRST PUBLIC PROJECT</div>
+        <p class="platform-kicker">THE FLAGSHIP RESEARCH PLATFORM</p>
+        <h2>Meet <span class="serif-accent">Bengal Semi AI.</span></h2>
+        <p>We began with a practical question: can AI-assisted tools make early-stage chip architecture exploration more accessible? Bengal Semi AI is our first step toward answering it.</p>
+        <div class="platform-points">
+          <div><span class="check">✓</span> Compare pre-generated signed INT4 architectures</div>
+          <div><span class="check">✓</span> Explore delay, cell area and estimated power</div>
+          <div><span class="check">✓</span> Inspect research layouts and download available GDSII files</div>
+          <div><span class="check">✓</span> Open the RTL Studio for Verilog design experiments</div>
+        </div>
+        <div class="platform-actions"><a class="button button-primary" href="platform/">Open layout explorer <span>↗</span></a><a class="text-arrow" href="rtl/">Explore RTL Studio <span>→</span></a></div>
+        <p class="platform-caveat">Research prototype notice: the public explorer selects from 19 pre-generated research layouts using Nangate45 / FreePDK45. It is not a commercial tape-out service and is not qualified for TSMC or any other foundry manufacturing flow.</p>
+      </div>
+      <div class="platform-visual">
+        <div class="platform-visual-head"><span class="live-pill"><i></i> PUBLIC PLATFORM</span><span>INT4 / EDGE INFERENCE</span></div>
+        <div class="platform-chip">
+          <div class="chip-grid">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="chip-center"><div class="chip-core">B<span>∑</span></div><b>INT4 DOT PRODUCT</b><small>RESEARCH LAYOUT EXPLORER</small></div>
+        </div>
+        <div class="platform-readout">
+          <div><small>ARCHITECTURE VARIANTS</small><strong>19</strong></div>
+          <div><small>LANE CONFIGURATIONS</small><strong>2–8</strong></div>
+          <div><small>FOCUS</small><strong>INT4</strong></div>
+        </div>
+        <div class="platform-bottomline"><span>RTL</span><b>→</b><span>SYNTHESIS</span><b>→</b><span>PLACE & ROUTE</span><b>→</b><span>GDSII</span></div>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> 04 / THE ROAD AHEAD</div><h2>Build the foundation.<br><span class="serif-accent">Grow with purpose.</span></h2></div>
+          <p class="heading-aside">A realistic, staged path from an initial engineering project to a broader semiconductor ecosystem.</p>
+        </div>
+        <div class="roadmap-list">
+          <article class="roadmap-step step-active"><div class="roadmap-marker"><span>01</span><i></i></div><div class="roadmap-content"><div class="roadmap-meta"><span>NOW</span><span class="roadmap-state">FOUNDATION</span></div><h3>Establish the platform</h3><p>Build and document Bengal Semi AI, publish engineering evidence, improve the design tools and create a clear public identity.</p><div class="roadmap-tags"><span>AI platform</span><span>RTL experiments</span><span>Research evidence</span></div></div></article>
+          <article class="roadmap-step"><div class="roadmap-marker"><span>02</span><i></i></div><div class="roadmap-content"><div class="roadmap-meta"><span>NEXT</span><span class="roadmap-state">LEARNING & PRACTICE</span></div><h3>Open the learning and lab pathways</h3><p>Develop structured learning resources, guided exercises and practical project tracks through Bengal Semi Academy and Bengal Semi Labs.</p><div class="roadmap-tags"><span>Semiconductor learning</span><span>Hands-on projects</span><span>Verification</span></div></div></article>
+          <article class="roadmap-step"><div class="roadmap-marker"><span>03</span><i></i></div><div class="roadmap-content"><div class="roadmap-meta"><span>GROWTH</span><span class="roadmap-state">RESEARCH & COLLABORATION</span></div><h3>Connect talent with meaningful work</h3><p>Build a portfolio of reproducible projects, encourage collaboration with universities and industry, and help learners prepare for real engineering opportunities.</p><div class="roadmap-tags"><span>Collaboration</span><span>Project evidence</span><span>Career pathways</span></div></div></article>
+          <article class="roadmap-step"><div class="roadmap-marker"><span>04</span><i></i></div><div class="roadmap-content"><div class="roadmap-meta"><span>LONG-TERM</span><span class="roadmap-state">COMPANY BUILDING</span></div><h3>Work toward a Bangladesh-rooted semiconductor company</h3><p>With the right capability, people, partnerships and resources, our ambition is to formalise a sustainable company focused on semiconductor design, tools, research and engineering services.</p><div class="roadmap-tags"><span>Company vision</span><span>Local capability</span><span>Global outlook</span></div></div></article>
+        </div>
+        <div class="roadmap-footnote">The roadmap describes our intended direction, not a claim that every division or commercial service is currently operating.</div>
+      </div>
+    </section>
+
+    <section class="leadership-section" id="leadership">
+      <div class="section-shell leadership-grid">
+        <div class="leader-photo-wrap">
+          <div class="leader-photo-frame"><img src="../shahriyer-rahaman-oyon.jpg" alt="Portrait of Md. Shahriyer Rahaman Oyon" loading="lazy"></div>
+          <div class="leader-photo-caption"><span>FOUNDING LEADERSHIP</span><b>Building from a personal conviction into a shared vision.</b></div>
+          <div class="photo-corner"></div>
+        </div>
+        <div class="leader-copy">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> 05 / LEADERSHIP</div>
+          <p class="leader-overline">FOUNDER & CEO</p>
+          <h2>Md. Shahriyer<br><span class="serif-accent">Rahaman Oyon.</span></h2>
+          <p class="leader-intro">An Electrical and Electronic Engineering graduate, currently pursuing an M.Sc. in Power Engineering at the University of Duisburg-Essen, Germany.</p>
+          <p class="leader-bio">His interests span low-power VLSI, RTL design, AI-assisted chip-design workflows, robotics and energy-aware engineering. Bengal Semi brings these interests together through a wider ambition: create more opportunities for Bangladeshi talent to learn, experiment and contribute to semiconductor technology.</p>
+          <div class="leader-focus"><span>FOCUS AREAS</span><div><b>VLSI & RTL</b><b>AI for hardware</b><b>Robotics</b><b>Engineering education</b></div></div>
+          <div class="leader-links"><a href="https://www.linkedin.com/in/md-shahriyer-rahaman-oyon-89b3b4250/" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a href="https://github.com/Shahriyer-Oyon" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="mailto:md.oyon@stud.uni-due.de">Email <span>↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="contact-panel">
+        <div class="contact-topline"><span>06 / CONTACT & COLLABORATION</span><span>OPEN TO CONVERSATIONS</span></div>
+        <div class="contact-main">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> LET'S BUILD SOMETHING MEANINGFUL</div><h2>Good ideas grow<br><span class="serif-accent">when we connect.</span></h2><p>Interested in semiconductor learning, research collaboration, engineering projects or the Bengal Semi vision? Start a conversation.</p></div>
+          <div class="contact-action-block"><a class="button button-light" href="mailto:md.oyon@stud.uni-due.de?subject=Bengal%20Semi%20-%20Collaboration%20Enquiry">Get in touch <span>↗</span></a><a class="contact-email" href="mailto:md.oyon@stud.uni-due.de">md.oyon@stud.uni-due.de</a><span class="contact-location">Duisburg, Germany <i>·</i> Bangladesh roots</span></div>
+        </div>
+        <div class="contact-bottom"><span>LEARN TOGETHER. BUILD WITH PURPOSE.</span><span class="contact-bangla">একসঙ্গে শিখি, একসঙ্গে গড়ি।</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#home"><img src="brand-mark.svg" alt="" width="42" height="42"><span class="brand-copy"><strong>BENGAL <em>SEMI</em></strong><small>ENGINEERING THE NEXT FRONTIER</small></span></a>
+      <p>An emerging initiative with a long-term vision for Bangladesh's semiconductor future.</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#ecosystem">Ecosystem</a><a href="platform/">Bengal Semi AI</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="footer-legal"><span>© <span id="year">2026</span> Bengal Semi Initiative. All rights reserved.</span><span>Independent initiative · Early-stage vision · Bangladesh</span><a href="#home">Back to top ↑</a></div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    navToggle?.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      navToggle.setAttribute('aria-label', open ? 'Open navigation' : 'Close navigation');
+      nav.classList.toggle('is-open', !open);
+    });
+    nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      navToggle?.setAttribute('aria-expanded', 'false');
+      navToggle?.setAttribute('aria-label', 'Open navigation');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
