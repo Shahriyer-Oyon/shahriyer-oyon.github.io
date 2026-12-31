@@ -20,7 +20,7 @@ const paths={
 const icon=k=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 $$('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)));
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const blocks=['8-bit counter','8-bit FIFO','8-bit register','8-bit register file','Detect 1011','1-bit full adder','8-bit adder, max depth 8','Half adder','8-bit adder','8-bit subtractor','4-bit multiplier','8-bit ALU','16-bit priority encoder','4-bit 2:1 multiplexer','8-bit even parity','1-bit majority voter','8-bit comparator','XOR gate','AND gate','OR gate','NOT gate'];
+const blocks=[...Projects.menu,'8-bit counter','8-bit FIFO','8-bit register','8-bit register file','Detect 1011','1-bit full adder','8-bit adder, max depth 8','Half adder','8-bit adder','8-bit subtractor','4-bit multiplier','8-bit ALU','16-bit priority encoder','4-bit 2:1 multiplexer','8-bit even parity','1-bit majority voter','8-bit comparator','XOR gate','AND gate','OR gate','NOT gate'];
 $('#library').innerHTML=blocks.map(t=>'<button>'+t+'</button>').join('');
 const options=(n,unit='')=>Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+unit+'</option>').join('');
 $('#width').innerHTML=options(16,' bit');$('#inN').innerHTML=options(6);$('#outN').innerHTML=options(4);
@@ -28,12 +28,13 @@ const initTable=['00','10','10','01','10','01','01','11'];
 let mode,goal,rows,design,files,xs,tab,detail,zoom,offset,shape;
 function dirty(v=true){
  let clocked=false;
- if(mode==='prompt')try{clocked=!!Clocked.compile({text:$('#request').value})}catch{}
+ if(mode==='prompt')try{clocked=!!(Projects.parse($('#request').value)||Clocked.compile({text:$('#request').value}))}catch{}
  $$('.goals button').forEach(e=>e.disabled=clocked);
  $('.opt label').textContent=clocked?'Fixed clocked architecture':'Optimization goal';
  $('#state').textContent=v?'Edited · regenerate to update':'Design generated';
  $('#state').classList.toggle('dirty',v);$('#export').disabled=v;
- $('#error').hidden=true;$('#viewer').classList.toggle('old',v);
+ $('#toPortfolio').disabled=v;$('.right').classList.toggle('outdated',v);$('.right').inert=v;$('#notes').hidden=true;$('#trace').hidden=true;
+ $('#feedback').textContent='';$('#error').hidden=true;$('#viewer').classList.toggle('old',v);
  if(design)$('#title').textContent=design.title+(v?' · Previous':'')
 }
 function highlight(attr,value){
@@ -70,7 +71,17 @@ function switchTab(t){
  if(t==='tests'){
   const d=design,labels=[...d.inputs,...d.outputs].map(p=>p[0].toUpperCase());
   bar.innerHTML='<span>'+d.tests.length+' checks · '+(d.exhaustive?'All combinations':'Sampled inputs')+' · Gate model</span><button class="link">Save CSV</button>';if(d.sequential)bar.firstElementChild.textContent=d.tests.length+' behavioral model checks';bar.lastElementChild.onclick=()=>save('vectors.csv',files['vectors.csv']);
-  view.innerHTML='<div><table><thead><tr>'+[...labels,'Source','Test'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+d.tests.map(r=>'<tr>'+[...r.xs,...r.ys,r.source,'PASS'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';return
+  let start=0;
+  const paginate=()=>{
+   view.scrollTop=0;
+   view.innerHTML='<div><table><thead><tr>'+[...labels,'Source','Test'].map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+d.tests.slice(start,start+200).map(r=>'<tr>'+[...r.xs,...r.ys,r.source,'PASS'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  };
+  if(d.tests.length>200){
+   const pages=document.createElement('span');pages.className='pages';
+   pages.innerHTML='<button aria-label="Previous results">←</button><span></span><button aria-label="Next results">→</button>';bar.append(pages);
+   const change=add=>{start+=add;pages.children[1].textContent=(start+1)+'–'+Math.min(start+200,d.tests.length);pages.children[0].disabled=!start;pages.children[2].disabled=start+200>=d.tests.length;paginate()};
+   pages.children[0].onclick=()=>change(-200);pages.children[2].onclick=()=>change(200);change(0)
+  }else paginate();return
  }
  let k=t==='verilog'?'design.v':'tb.sv';
  bar.innerHTML='<span>'+k+'</span><div class="push"></div><button class="link">Copy</button><button class="link">Download</button>';
@@ -110,7 +121,13 @@ $('#diagram').onpointerup=$('#diagram').onpointercancel=()=>drag=null;
 $('#level').onclick=()=>{detail=!detail;$('#level').textContent=detail?'Block view':'Gate view';zoom=1;offset=[0,0];refresh();if(detail&&shape.W>1600){zoom=Math.min(128,Math.max(shape.W/1400,shape.H/700));viewport()}};
 function generate(scroll=true){
  let d;
- try{d=Bengal.compile(spec())}catch(e){dirty();$('#error').textContent=e.message;$('#error').hidden=false;
+ try{
+  if(mode==='prompt'){
+   const target=Projects.destination($('#request').value);
+   if(target){location.assign(target);return}
+  }
+  d=Bengal.compile(spec())
+ }catch(e){dirty();$('#error').textContent=e.message;$('#error').hidden=false;
  if(mode==='prompt'&&e.message.startsWith('Unrecognized')){
   const suggestion=suggestBlock($('#request').value);
   if(suggestion){const b=document.createElement('button');b.className='link';b.textContent='Review suggestion · '+suggestion;
@@ -121,7 +138,9 @@ function generate(scroll=true){
  design=d;files=Bengal.files(d);$('#clockbar').hidden=!d.sequential;dirty(false);
  xs=d.rows?d.rows[1].slice(0,2):d.inputs.map(([n,w],i)=>Math.min(2**w-1,[5,3,0][i]));
  if(d.type==='full'&&d.w===1)xs=[1,0,1];
- if(d.sequential)xs=d.inputs.map(([n])=>+(n==='en'||n==='push'||n==='we'||n==='din'));
+ if(d.sequential)xs=d.inputs.map(([n])=>+(['en','push','we','din','start','a','b','valid','duty'].includes(n)));
+ if(d.config)xs=d.tests[1].xs.slice();
+ if(d.type==='sensor')xs[2]=d.config.threshold;
  detail=false;zoom=1;offset=[0,0];$('#level').hidden=d.sequential||!(d.gates.length>9||d.pins.flat().length>5||d.outs.flat().length>4);$('#level').textContent='Gate view';
  $('#passed').innerHTML=icon('check')+(d.sequential?d.tests.length+' cycles':d.rows?d.rows.length+'/'+d.rows.length+' examples':d.tests.length+'/'+d.tests.length+' passed');
  $('#metrics').innerHTML=(d.sequential?[['cube','State bits',d.stateBits],['layers','Clock','Rising'],['pulse','Test cycles',d.tests.length]]:[['cube','Logic gates',d.gates.length],['layers','Logic depth',d.depth],['pulse','Test vectors',d.tests.length]]).map(([k,label,v])=>'<div><i data-icon="'+k+'">'+icon(k)+'</i><div><small>'+label+'</small><b>'+v+'</b></div></div>').join('');
@@ -136,11 +155,12 @@ function generate(scroll=true){
   lines.push('<b>'+d.method+'</b> · '+d.gates.length+' gates, '+d.depth+' levels.'+(alt?' The other architecture uses '+alt.gates+' gates and '+alt.depth+' levels.'+(alt.feasible?'':' It exceeds your limit.'):''))
  }
  if(d.limits&&Object.keys(d.limits).length)lines.push('Limits met · '+Object.entries(d.limits).map(([k,v])=>'max '+k+' '+v).join(' · '));
+ if(d.type==='logger')lines.push('<b>Signal path</b> · SAMPLE → threshold detector → one-cycle capture → FIFO → Q. Pulse POP to read the oldest buffered event.');
  if(d.sequential)lines.push('<b>'+d.method+'</b> · Set inputs, then press Clock +1. Assert RST for one rising edge to clear the state. Browser checks compare two behavioral models. Use the exported testbench to verify RTL.');
  else if(!d.exhaustive)lines.push('Tests cover boundary cases and a deterministic sample. Gate counts and depth are pre-synthesis measures.');
  notes.hidden=!lines.length;notes.innerHTML=lines.map(s=>'<p>'+s+'</p>').join('');
  if($('#probe'))$('#probe').onclick=()=>{setMode('pairs');$('#width').value=d.w;$('#pairtext').value=d.spec.data.trim()+'\n'+d.probe.a+' '+d.probe.b+' ';$('#pairtext').focus();$('#pairtext').scrollTop=$('#pairtext').scrollHeight};
- switchTab('schematic');signals();if(scroll&&innerWidth<=900)$('.right').scrollIntoView({behavior:'smooth',block:'start'})
+ switchTab('schematic');signals();timing();if(scroll&&innerWidth<=900)$('.right').scrollIntoView({behavior:'smooth',block:'start'})
 }
 $('#tick').onclick=()=>{design.tick(xs);refresh()};
 $('#restart').onclick=()=>{design.restart();refresh()};
@@ -170,4 +190,66 @@ function archive(files){
  const k=central.length/2;return new Blob([...blocks,...central,pack([0x06054b50,4],[0,4],[k,2],[k,2],[dir,4],[size,4],[0,2])])
 }
 $('#export').onclick=()=>save(design.name+'.zip',archive(files));
+// Compare model samples at the same edges used by the self-checking bench.
+function timing(){
+ const d=design, slider=$('#frame');
+ $('#trace').hidden=!d.sequential;
+ if(!d.sequential)return;
+ const pins=[...d.inputs,...d.outputs], count=d.tests.length;
+ slider.max=count;slider.value=2;
+ function graph(){
+  const target=Number(slider.value)-1,steps=innerWidth<600?5:12,first=Math.max(0,Math.min(count-steps,target-4));
+  const rows=d.tests.slice(first,first+steps).map(t=>[...t.xs,...t.ys]);
+  const dx=76,h=pins.length*38+46,w=100+dx*rows.length;
+  let svg='<rect x="'+(99+dx*(target-first))+'" y="0" height="'+h+'" width="'+dx+'" fill="#ffbe5438"/>';
+  $('#position').textContent=(target+1)+' / '+count;
+  rows.forEach((v,i)=>{
+   const x=100+dx*i;
+   svg+='<path d="M'+x+' 0V'+h+'" stroke="#dee6f2"/><text x="'+(x+dx/2)+'" y="20" text-anchor="middle">'+(first+i+1)+'</text>';
+  });
+  pins.forEach(([pin,bits],k)=>{
+   const y=49+38*k,col=k<d.inputs.length?'#2456b8':'#067764';
+   svg+='<text x="0" y="'+(y+5)+'" fill="'+col+'">'+pin.toUpperCase()+'</text>';
+   let line='';
+   rows.forEach((v,i)=>{
+    const x=100+dx*i;
+    if(bits===1)line+=(i?'V':'M100 ')+(y+(v[k]?-10:10))+'h'+dx;
+    else{
+     const val=String(v[k]).length>8?'0x'+v[k].toString(16):v[k];
+     svg+='<rect x="'+(x+2)+'" y="'+(y-12)+'" rx="4" width="'+(dx-4)+'" height="24" stroke="'+col+'" fill="none"/><text x="'+(x+dx/2)+'" y="'+(y+4)+'" text-anchor="middle" font-size="'+(String(val).length>8?10:13)+'">'+val+'</text>'
+    }
+   });
+   if(line)svg+='<path d="'+line+'" stroke="'+col+'" stroke-width="2.4" fill="none"/>';
+  });
+  $('#wave').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="Behavioral signal trace. Numeric results are in Tests." font-size="14" font-family="monospace" fill="#192d48">'+svg+'</svg>';
+ }
+ slider.oninput=graph;graph();
+ $('#replay').onclick=()=>{
+  d.restart();
+  for(let i=0;i<Number(slider.value);i++)d.tick(d.tests[i].xs);
+  xs=d.tests[Number(slider.value)-1].xs.slice();
+  switchTab('schematic');signals();$('#schematic').scrollIntoView({block:'center'});
+ }
+}
+$('#toPortfolio').onclick=()=>{
+ const d=design;
+ const draft={
+  name:d.title,goal:d.spec.text||d.title,
+  method:'Bengal Semi AI Lab · '+d.method+'\nInputs: '+d.inputs.map(([n,w])=>n+'['+w+']').join(', ')+'\nOutputs: '+d.outputs.map(([n,w])=>n+'['+w+']').join(', '),
+  result:d.tests.length+' browser model comparisons passed. RTL simulation pending independent verification.\nSample vectors:\n'+files['vectors.csv'].split('\n').slice(0,6).join('\n'),
+  url:new URL('.',location.href).href
+ };
+ try{
+  sessionStorage.setItem('bs-design-draft',JSON.stringify(draft));
+  location.href='../portfolio.html#draft'
+ }catch{$('#feedback').textContent='Browser storage unavailable. Export the ZIP instead.'}
+};
+$('#request').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();generate()}});
 reset();
+const requestFromLink=new URLSearchParams(location.hash.slice(1)).get('request')||new URLSearchParams(location.search).get('prompt');
+if(requestFromLink){
+ $('#request').value=requestFromLink;
+ dirty();
+ if(requestFromLink.length<=400)generate(false);
+ else{$('#error').textContent='Use at most 400 characters.';$('#error').hidden=false}
+}

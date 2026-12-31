@@ -62,6 +62,9 @@ function inputs(){
 function compute(){const v=[...$('vectors').querySelectorAll('input')].map(e=>e.valueAsNumber);$('answer').textContent=v.every(a=>Number.isInteger(a)&&a>=-8&&a<=7)?v.slice(0,lanes).reduce((s,x,i)=>s+x*v[i+lanes],0):'Use −8 to 7'}
 $('vectors').oninput=compute;
 $('random').onclick=()=>{for(const e of $('vectors').querySelectorAll('input'))e.value=Math.floor(Math.random()*16)-8;compute()};
+const options=new URLSearchParams(location.search);
+if(/^[2-8]$/.test(options.get('lanes')))lanes=Number(options.get('lanes'));
+if(Number(options.get('delay'))>=.001&&Number(options.get('delay'))<=1e6)$('delay').value=Number(options.get('delay'));
 setLanes();inputs();search();
 function save(name,data){
  const url=URL.createObjectURL(new Blob([data],{type:name.endsWith('zip')?'application/zip':'application/octet-stream'}));

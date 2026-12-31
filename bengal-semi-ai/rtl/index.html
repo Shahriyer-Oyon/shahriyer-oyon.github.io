@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate Verilog and explore circuit tests from prompts, truth tables and input examples."><title>Bengal Semi AI · Design Studio</title><link rel="stylesheet" href="style.css?v=mark1"><link rel="icon" type="image/webp" href="../bengal-mark.webp"><link rel="apple-touch-icon" href="../bengal-mark.webp"></head>
-<body>
-<header><div class="wrap top"><a class="brand" href="../" aria-label="Bengal Semi home"><img src="../bengal-mark.webp" width="46" height="46" alt=""><span>Bengal Semi AI</span></a><i class="divide"></i><span class="crumb">Design Studio</span><div class="push"></div><button id="gallery" data-icon="layers" class="quiet">Layouts</button><button id="guide" class="quiet" data-icon="book">Guide</button><button class="btn" id="export" data-icon="download">Export ZIP</button></div></header>
-<main class="wrap"><p><a href="../platform/">← INT4 layout explorer</a> · <a href="../NOTICE.txt">Nangate library notice</a> · <a href="../academy.html">Academy</a> · <a href="../resources-bn.html">বাংলা সহায়িকা</a></p>
-<div class="intro"><div><h1>Inverse design</h1><p>Generate Verilog from a description, a truth table or examples.</p></div><div class="status" id="state" aria-live="polite"></div></div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate Verilog and explore circuit tests from prompts, truth tables and input examples."><title>AI Lab | Bengal Semi RTL Design Studio</title><link rel="canonical" href="https://shahriyer-oyon.github.io/bengal-semi-ai/rtl/"><link rel="stylesheet" href="../tools.css?v=3"><link rel="stylesheet" href="style.css?v=mark1"><link rel="icon" type="image/webp" href="../bengal-mark.webp"><link rel="apple-touch-icon" href="../bengal-mark.webp"></head>
+<body class="studio">
+<header><div class="wrap top"><a class="brand" href="../" aria-label="Bengal Semi home"><img src="../bengal-mark.webp" width="46" height="46" alt=""><span>Bengal Semi AI</span></a><i class="divide"></i><span class="crumb">AI Lab</span><div class="push"></div><button id="gallery" data-icon="layers" class="quiet">Layouts</button><button id="guide" class="quiet" data-icon="book">Guide</button><button class="btn" id="export" data-icon="download">Export ZIP</button></div></header>
+<main class="wrap"><p class="crumbs"><a href="../ai.html">About Bengal Semi AI</a> · <a href="../labs.html#projects">Projects</a> · <a href="../ai.html#analog">Analog lab</a> · <a href="../platform/">INT4 layouts</a> · <a href="../NOTICE.txt">Nangate library notice</a> · <a href="../academy.html">Academy</a> · <a href="../resources-bn.html">বাংলা সহায়িকা</a></p>
+<div class="intro"><div><h1>AI Lab</h1><p>Generate RTL and a testbench from a prompt, truth table or input examples.</p></div><div class="status" id="state" aria-live="polite"></div></div>
 <div class="grid">
 <section class="panel left"><div class="sectionHead"><span data-icon="settings">Requirements</span><button aria-label="Reset to full adder" title="Reset to full adder" class="quiet icon" id="reset" data-icon="reset"></button></div>
 <div class="pad">
@@ -11,14 +11,14 @@
 <div id="prompt">
 <div class="row"><label for="request">Circuit description</label><button class="link" id="supported">Supported blocks</button></div>
 <textarea id="request" spellcheck="false" maxlength="400"></textarea>
-<div class="caption">Try an example</div><div class="examples"><button>8-bit ALU</button><button>4-bit multiplier</button><button>8-bit counter</button><button>8-bit FIFO</button><button>Detect 1011</button></div>
+<div class="caption">Try an example</div><div class="examples"><button>12-bit sensor chip with 8-word FIFO and threshold 2000</button><button>8-bit ALU</button><button>16-bit FIFO depth 8</button><button>8-bit signed MAC</button><button>8-bit scan chain</button><button>UART TX 50 MHz 115200 baud</button><button>8-bit SPI master</button></div>
 </div>
 <div id="table" hidden><div class="row"><label>Inputs <select id="inN" aria-label="Inputs"></select></label><label>Outputs <select id="outN" aria-label="Outputs"></select></label></div>
 <p class="hint">Tap output bits to set the desired result.</p><div id="truth"></div></div>
 <div id="pairs" hidden><div class="row"><label for="pairtext">Examples · A, B, Y</label><label><select aria-label="Bit width" id="width"></select></label></div><textarea spellcheck="false" id="pairtext" maxlength="6000"></textarea><p class="hint">One row per example. Use unsigned decimal values. Results wrap at the chosen width.</p></div>
 <div class="opt"><label>Optimization goal</label><div class="goals"><button data-goal="size" data-icon="cube">Fewer gates</button><button data-goal="depth" data-icon="speed">Less depth</button></div></div>
 <div role="alert" id="error" hidden></div>
-<button class="btn run" data-icon="spark" id="generate">Generate design</button>
+<button class="btn run" data-icon="chip" id="generate">Generate design</button>
 </div></section>
 <section class="panel right"><nav id="tabs"><button data-tab="schematic" data-icon="network">Schematic</button><button data-tab="verilog" data-icon="code">Verilog</button><button data-tab="testbench" data-icon="file">Testbench</button><button data-tab="tests" data-icon="check">Tests</button></nav>
 <div class="result" id="schematic"><div class="preview"><div class="bar"><strong id="title"></strong><button class="pass" id="passed" data-icon="check"></button></div>
@@ -29,19 +29,21 @@
 <div id="metrics"></div>
 </section>
 </div><section id="notes" hidden></section>
+<section class="panel trace" hidden id="trace"><div class="sectionHead"><span data-icon="pulse">Signal timing</span><button class="link" id="replay">Replay this edge</button></div><div class="inner"><label>Model cycle <input id="frame" type="range" min="1" value="1"><output id="position"></output></label><div id="wave"></div><p class="hint">Generated test sequence · sample after rising edge. Replay sets the schematic to the highlighted cycle. Export the ZIP to check the RTL in a simulator.</p></div></section>
+<div class="transfer"><button id="toPortfolio" class="link" data-icon="file">Create portfolio report →</button><span id="feedback" role="status"></span></div>
 <div id="physicalLink"><button class="link" id="openphysical" data-icon="layers">Explore routed layouts</button><span>4 GDSII examples · Nangate45</span></div>
-<footer><span data-icon="chip">Bengal Semi AI &nbsp; / &nbsp; v0.2</span><span>Local RTL generation · Clocked & combinational</span></footer>
+<footer><span data-icon="chip">Bengal Semi AI &nbsp; / &nbsp; v0.3</span><span>Local RTL generation · Clocked & combinational</span></footer>
 </main>
 <dialog id="help"><div class="sectionHead"><span data-icon="book">Studio guide</span><button aria-label="Close guide" id="close" class="icon quiet" data-icon="x"></button></div><article>
 <h3>শুরু করো</h3><p>Prompt থেকে একটি ব্লক বেছে নাও অথবা Truth table-এ আউটপুট বদলাও। I/O pairs-এ প্রতি লাইনে A, B আর কাঙ্ক্ষিত Y লেখো। Generate design চাপলে সার্কিট, Verilog ও টেস্ট তৈরি হবে। Export ZIP থেকে ফাইলগুলো নিয়ে WSL-এ <code>bash run.sh</code> চালাও।</p>
-<h3>Supported prompts</h3><p>Select an example to load it. Change the width to 1–16 bits. Add optional limits like <code>8-bit adder, max depth 8, max gates 70</code>. These apply to primitive gates before synthesis. Use the block names shown. The parser accepts simple phrases, not arbitrary prose or physical constraints.</p><div id="library" class="examples"></div>
+<h3>Project briefs</h3><p>Choose an example and edit its numbers. FIFO and RAM support powers of two from 2 to 256 words. Sensor thresholds use the unsigned input range. A sensor chip with FIFO connects two modules. High samples are queued one edge after capture and POP reads the oldest sample. MAC operands are signed only when specified. Project widths are 2–16 bits. UART TX uses 8N1 with a clock and baud rate. SPI is a mode 0 master. DFT is a capture and shift register model.</p><p>Use “4-lane INT4 dot product max delay 1 ns” to search existing layouts or “RC low pass 1 kHz 10 nF” for a SPICE filter deck. These prompts open the corresponding tool.</p><h3>Supported prompts</h3><p>Select an example to load it. Change the width to 1–16 bits. Add optional limits like <code>8-bit adder, max depth 8, max gates 70</code>. These apply to primitive gates before synthesis. Use the block names shown. The parser accepts simple phrases, not arbitrary prose or physical constraints.</p><div id="library" class="examples"></div>
 <h3>How inverse design works</h3><p><b>Truth table</b> covers every input combination for 1–6 inputs and 1–4 outputs. The engine tries XOR polynomials, sums of products and several Shannon decompositions.</p>
 <p><b>I/O pairs</b> searches a bounded set of formulas with up to two operations using +, −, AND, OR, XOR, shifts by 1 or 2 and selected constants. A match can be ambiguous. Try the suggested distinguishing input with your own answer.</p>
 <p><b>Optimization</b> ranks generated candidates by primitive count or longest gate path. Adder-based blocks switch between ripple and parallel prefix architectures. Fixed blocks may be unchanged. No global optimum is guaranteed.</p>
 <h3>Read the results</h3><p>Change inputs below the schematic to inspect signals. Zoom and drag larger diagrams. Browser tests compare the gate network with the specified behavior or selected formula. The ZIP includes RTL, a self-checking testbench, vectors and a Yosys synthesis script. Install Icarus Verilog and Yosys for external checks.</p>
-<p><b>Clocked circuits</b> use a rising edge with synchronous active-high reset. Select an example and use Clock +1. Register files read the previous value. The FIFO holds four words. The FSM recognizes overlapping patterns of 2–12 bits. Optimization buttons apply only to combinational search.</p>
+<p><b>Clocked circuits</b> use a rising edge with synchronous active-high reset. Select an example and use Clock +1. Register files read the previous value. FIFO depth defaults to four words. The FSM recognizes overlapping patterns of 2–12 bits. Optimization buttons apply only to combinational search.</p>
 <p><b>Language support</b> includes a small English, বাংলা and Banglish intent classifier that suggests a block for unfamiliar phrases. Review its suggestion before generating. Exact prompts use the parser. Only stated supported capabilities are implemented.</p>
-<p><b>Layouts</b> shows four precomputed physical runs. It is separate from the current design. Use the offline kit for new combinational GDSII files. The process is educational, without foundry signoff.</p>
+<p><b>Layouts</b> shows four precomputed physical runs. It is separate from the current design. Custom RTL requires an external place-and-route flow. The process is educational, without foundry signoff.</p>
 </article></dialog>
 <dialog id="physical"><div class="sectionHead"><span data-icon="layers">Routed layouts</span><button class="icon quiet" data-icon="x" id="closePhy" aria-label="Close layouts"></button></div>
 <div class="phyScroll"><p class="hint">Four precomputed Nangate45 examples. Your current design stays unchanged until you choose Load example.</p>
@@ -52,5 +54,5 @@
 </div></div>
 <p class="hint">28 × 28 µm die. Timing uses extracted parasitics at the typical corner with a 1 ns budget. Power uses assumed activity. The area metric excludes filler cells. Formal checks cover the routed logic. No transistor LVS or fabrication signoff.</p>
 </div></dialog>
-<script src="assist.js"></script><script src="clock.js"></script><script src="engine.js"></script><script src="diagram.js"></script><script src="app.js"></script><script src="physical.js"></script>
+<script src="assist.js"></script><script src="clock.js"></script><script src="projects.js?v=3"></script><script src="engine.js?v=3"></script><script src="diagram.js?v=3"></script><script src="app.js?v=3"></script><script src="physical.js"></script>
 </body></html>

@@ -1,0 +1,31 @@
+@font-face{font-family:InterBS;src:url(media/inter-400Regular.woff) format("woff");font-weight:400 500;font-display:swap}
+@font-face{font-family:InterBS;src:url(media/inter-700Bold.woff) format("woff");font-weight:600 900;font-display:swap}
+body.studio,body.explorer,body.notebook{font-family:InterBS,Arial,"Noto Sans Bengali",sans-serif;background:#f3f6fa;color:#0c1c33}
+.studio header,.explorer header,.notebook header{background:#050f20;color:#fff;border:0}
+.studio header .brand,.explorer header .brand,.notebook #home{color:white;font-family:inherit}
+.studio header .brand img,.explorer header .brand img,.notebook #home img{mix-blend-mode:screen}
+.studio .crumb,.studio header .quiet,.explorer .tabs a,.explorer .tabs .active,.explorer .tabs button,.explorer .github{color:#dbe4f3;background:transparent}
+.explorer .tabs .active,.explorer .tabs button:hover,.explorer .tabs a:hover,.studio header button.quiet:hover,.notebook #home em{color:#ffbd52;border-color:#ffbd52}
+.studio #export,.notebook .launch{background:#ffbd52;color:#081327;border-radius:4px;box-shadow:none}.studio .btn:not(#export),.explorer .primary{border-radius:5px;background:#133e77}
+.studio .panel,.studio #notes,.explorer .panel,.notebook main,.notebook aside{border-radius:6px;box-shadow:none}
+.studio .crumbs{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;margin:22px 0;color:#77869c}
+.studio .crumbs a{color:#264c7f;text-decoration:none}.studio .crumbs a:hover{text-decoration:underline}
+.studio .intro{margin-top:20px}.studio .outdated{opacity:.52;pointer-events:none}.studio #filebar{flex-wrap:wrap}
+.studio .pages{display:flex;gap:12px;align-items:center;font-size:13px}.studio .pages button{background:#e8effa;min-width:32px;padding:4px}
+.studio .trace{margin-top:20px}.studio .trace label{display:flex;align-items:center;gap:12px;font-size:14px}
+.studio .trace input{flex:1;min-width:40px;accent-color:#123f7b}.studio .trace .inner{padding:18px}
+.studio #wave{margin:18px auto 0;max-width:1100px;overflow-x:auto}.studio #wave svg{min-width:440px}
+.studio .transfer{margin-top:20px}.studio .transfer button{display:inline-flex}
+.studio #signals label,.studio #signals output{max-width:100%;overflow-wrap:anywhere}
+.studio #signals>div,.studio #signals{flex-wrap:wrap;min-width:0}.studio #signals input{width:78px}
+.studio #notes{line-height:1.75}.studio .examples button{border-radius:4px}.studio .opt:has(button:disabled){display:none}
+.notebook header{max-width:none;padding:15px max(5%,calc(50vw - 600px))}.notebook header select{color:#14294a;background:white}
+.notebook .hero{background:linear-gradient(90deg,#051329 25%,#051329de 58%,#05132977),url("media/wafer.webp") right center/cover}
+.notebook .hero p{color:#d5deeb}.notebook .tag,.notebook .hero .tag{color:#ffbd52}.notebook nav a[aria-current]{background:#e3ebf7;color:#133c71}.notebook nav a:hover,.notebook button:hover{background:#e5edf8;color:#122747}
+.notebook button,.notebook input,.notebook .scroll,.notebook .hero,.notebook .launch,.notebook textarea{border-radius:4px}.notebook .bar a{color:#124381}
+.notebook #code,.notebook .cmd{background:#091932;color:#d4e4ff}
+@media(max-width:600px){.studio .trace .sectionHead{font-size:15px;padding:10px;gap:6px}.studio .trace .sectionHead button{font-size:13px}.studio .trace .inner{padding:9px}.studio .trace label{font-size:12px;gap:6px}.studio .crumbs{gap:4px 6px;font-size:13px}.studio header .top{gap:7px}.studio .bar{flex-wrap:wrap}.studio .bar strong{overflow-wrap:anywhere}.studio .intro{flex-wrap:wrap}.studio header button#export{padding-inline:10px}}
+@media print{.notebook header{background:white!important}.notebook #home{color:#14294a}.notebook .hero{background:#f5f7fc!important;color:#111!important}.notebook .hero p,.notebook .tag{color:#14294a!important}}
+.studio .opt:has(button:disabled)~.run{margin-top:22px}
+.studio .outdated{position:relative}
+.studio .outdated:before{content:'Previous design · Generate to update';position:absolute;inset:30% 5% auto;z-index:5;background:#0b1c34;color:white;text-align:center;padding:16px;border-radius:4px}

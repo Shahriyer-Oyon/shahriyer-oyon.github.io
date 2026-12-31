@@ -28,7 +28,7 @@ function render(){
  $('main').innerHTML=`<div class="hero"><div class="tag">SILICON LAB</div><h1>${port}</h1><p>${count} / 16 · ${tr('Marked complete','নিজে সম্পন্ন হিসেবে চিহ্নিত','Als abgeschlossen markiert')}</p></div><div class="body"><small id="notice"></small>
  <h2>${tr('Saved experiments','সংরক্ষিত পরীক্ষা','Gespeicherte Versuche')}</h2>
  ${ids.map(k=>`<a class="entry" href="#${k}">${book[k].done?'✓ ':''}${pad(k)} · ${title(k)}<small>${new Date(book[k].edited).toLocaleDateString(lang.value)} →</small></a>`).join('')||'<p>'+tr('Change a test input or write a note to start.','শুরু করতে ইনপুট বদলাও বা নোট লেখো।','Ändere einen Eingang oder schreibe eine Notiz.')+'</p>'}
- <footer><a class="launch" href="#1">${t[9]} 01 →</a>${ids.length?'<button id="export">'+tr('Export notebook','খাতা ডাউনলোড','Laborbuch exportieren')+'</button>':''}</footer></div>`;
+ <footer><a class="launch" href="../portfolio${bn?'-bn':''}.html#editor">${tr('Create report','রিপোর্ট তৈরি করুন','Bericht erstellen')}</a><a class="launch" href="#1">${t[9]} 01 →</a>${ids.length?'<button id="export">'+tr('Export notebook','খাতা ডাউনলোড','Laborbuch exportieren')+'</button>':''}</footer></div>`;
  notice();if(ids.length)$('#export').onclick=()=>download('silicon-notebook.json',JSON.stringify(ids.map(k=>({lab:k,module:data[k-1][0][0],...book[k],expected:model(k).trace(book[k].rows)})),null,2));return
  }
  const m=model(id),mod=data[id-1][0][0],d=book[id]||{rows:m.demo.map(r=>[...r]),code:m.starter(mod),notes:'',done:false},[name,goal,a,b,why]=data[id-1][l+1];

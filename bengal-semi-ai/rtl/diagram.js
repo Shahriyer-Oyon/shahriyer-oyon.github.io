@@ -75,9 +75,9 @@ function clockShape(d,xs){
  body+='<path d="M260 257l12 9 -12 9 M195 266H260 M162 266h9v-14h12v14h12" fill="none" stroke="'+st+'" stroke-width="3"/>';
  body+=label(119,264,'CLK')+label(410,110,d.title,21)+label(410,155,'Edge '+ticks,17)+label(410,226,'Synchronous reset',16);
  const show=(a,v,left)=>a.forEach(([n,w],i)=>{
-  let y=left?50+((a.length>1?167/(a.length-1):0)*i):155+70*(i-(a.length-1)/2),x=left?17:619;
+  let y=left?50+((a.length>1?167/(a.length-1):0)*i):155+65*(i-(a.length-1)/2),x=left?17:619;
   const c=v[i]?st:'#8096b6';
-  body+='<path d="M'+(left?201:560)+' '+y+'h59" stroke="'+c+'" stroke-width="3"/><rect x="'+x+'" y="'+(y-20)+'" width="184" height="40" rx="7" stroke="'+c+'" fill="#fff" stroke-width="2"/>'+label(x+92,y,n.toUpperCase()+'   '+v[i]);
+  body+='<path d="M'+(left?201:560)+' '+y+'h59" stroke="'+c+'" stroke-width="3"/><rect x="'+x+'" y="'+(y-20)+'" width="184" height="40" rx="7" stroke="'+c+'" fill="#fff" stroke-width="2"/>'+label(x+92,y,n.toUpperCase()+'   '+v[i],String(v[i]).length>8?15:18);
  });
  show(d.inputs,xs,true);show(d.outputs,ys,false);
  return {body:body+'</g>',ys,W:820,H:320}

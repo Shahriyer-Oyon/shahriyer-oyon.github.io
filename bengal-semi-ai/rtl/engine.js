@@ -259,6 +259,8 @@ function verify(d){
 }
 function compile(s){
  if(s.mode!=='pairs'&&s.mode!=='table'){
+  const project=(typeof module!=='undefined'?require('./projects.js'):Projects).compile(s);
+  if(project)return project;
   const clock=(typeof module!=='undefined'?require('./clock.js'):Clocked).compile(s);
   if(clock)return clock
  }
@@ -286,9 +288,10 @@ function files(d){
  const bit=(n,w,j)=>n+(w>1?'['+j+']':'');
  const ref=i=>{let n=nodes[i];return n.op==='const'?"1'b"+n.name:n.op==='pin'?bit(n.name,inputs.find(p=>p[0]===n.name)[1],n.bit):'n'+i};
  if(d.sequential){
-  let base=files({...d,sequential:false,gates:[],outs:[],depth:null});
+  let base=files({...d,sequential:false,gates:[],outs:[],depth:null,tests:[]});
+  base['vectors.csv']=[ports.map(p=>p[0]).join(',')+',reference',...tests.map(t=>[...t.xs,...t.ys,t.source].join(','))].join('\n')+'\n';
   base['design.v']=d.rtl;base['tb.sv']=d.tb;
-  base['spec.json']=JSON.stringify({input:d.spec,module:name,sequential:true,inputs,outputs,clock:'clk rising',reset:'rst synchronous active high',state_bits:d.stateBits,method:d.method},null,2);
+  base['spec.json']=JSON.stringify({input:d.spec,module:name,sequential:true,inputs,outputs,clock:'clk rising',reset:'rst synchronous active high',parameters:d.config,state_bits:d.stateBits,method:d.method},null,2);
   base['README.txt']='Bengal Semi AI | '+d.title+'\n'+d.method+'\nRising-edge clock, active-high synchronous reset. Tests use a 10 ns cycle. Run bash run.sh in WSL for Icarus simulation before and after Yosys synthesis. The browser only compares behavioral models. No clock tree or physical implementation is assumed.\n';
   return base
  }
