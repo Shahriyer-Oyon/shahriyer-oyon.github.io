@@ -198,3 +198,19 @@ if($('#projectForm')){
  }catch{}
 }
 })()
+;(()=>{
+ if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const io=new IntersectionObserver(entries=>{
+  let count=0
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const target=entry.target
+   io.unobserve(target)
+   if(target.getBoundingClientRect().top<80||target.contains(document.activeElement))continue
+   target.style.setProperty('--lag',Math.min(count++*.064,.255)+'s')
+   target.classList.add('in-view')
+   target.addEventListener('animationend',()=>target.classList.remove('in-view'),{once:true})
+  }
+ },{rootMargin:'0px 0px -3% 0px'})
+ document.querySelectorAll('.directory a,.story>*,.listing>a,.deck>h2,.grid>article,.band .split>div,.dv-timing,.dv-grid>div,.dv-intro,.update-line').forEach(item=>io.observe(item))
+})()

@@ -135,18 +135,18 @@ async function generate(){
  $('#generate').disabled=true;
  try{
   if(key==='soc'){
-   const [rtl,tb,map]=await Promise.all([get('soc.v'),get('soc_tb.sv'),get('delta8.bin',true)]);
+   const [rtl,tb,map]=await Promise.all([get('soc.v'),get('soc_tb.sv'),get('delta8.bin?rev=b',true)]);
    files={'design.v':rtl,'tb.sv':tb};top='delta8';
    const data=new DataView(map.buffer);let boxes=[];
    for(let i=0;i<data.byteLength;i+=9)boxes.push([map[i],...[1,3,5,7].map(offset=>data.getUint16(i+offset,true)*5)]);
    view={boxes,width:124000,height:124000};
    labels=['Logic','Register','LI','M1','M2','M3','M4'];
-   title='Delta-8  /  Routed core';part='SKY130 HD · 124 × 124 µm · reference';
-   metrics=[['Placed cells',358],['Signal wire','5.707 mm'],['Vias','2,058']];
+   title='Delta-8  /  Routed core · Rev B';part='SKY130 HD · 124 × 124 µm · reference';
+   metrics=[['Logic + clock',357],['Signal wire','5.781 mm'],['Vias','2,069']];
    name='Inside the reference core';kind='Verilator   /   Yosys   /   OpenROAD   /   KLayout';
-   note='The fixed ROM moves sensor samples through RAM to GPIO. The timer drives PWM and an interrupt flags samples at or above 128. This view uses the reference DEF geometry. Slack uses estimated interconnect at one typical corner before detailed routing. The separate scan netlist passed 2,048 cycles of output comparisons. Changing the target only affects your new project.';
-   details=[['Verilator self-check','2,048 cycles passed'],['Yosys mapping','350 cells'],['GDS vs DEF','365 signal nets matched'],['Scan variant · pre-layout','48 flops · 464 shifts checked'],['Setup / hold at 20 ns','+15.79 / +0.43 ns'],['Router violations','98 → 85 → 44 → 0'],['Full DRC / LVS / tape-out','Unverified']];
-   hint='The reference ZIP contains GDSII, DEF, netlists and logs at 20 ns. Zoom or drag to inspect placement.'
+   note='The fixed ROM moves sensor samples through RAM to GPIO. The timer drives PWM and an interrupt flags samples at or above 128. The viewer shows the routed core without physical fillers or taps. The four timing runs share a single nominal RC extraction. The original layout has a substrate mismatch. Changing the clock target affects your new project only.';
+   details=[['Verilator self-check','2,048 cycles passed'],['Yosys mapping','350 cells'],['GDS vs DEF','365 signal nets matched'],['Scan variant · pre-layout','48 flops · 464 shifts checked'],['Minimum setup · SS','+14.2588 ns'],['Minimum hold · FF 100 °C','+0.2678 ns'],['Router violations','114 → 36 → 35 → 0'],['Open DRC deck','0 violations'],['LVS · original GDS','VNB / VGND mismatch'],['Foundry release','On hold']];
+   hint='Rev B includes GDSII, DEF, SPEF, netlists and test logs for a 20 ns clock. Zoom or drag to inspect the core.'
   }else if(key==='logic'){
    const d=Bengal.compile(custom?{...custom,goal:$('#goal').value}:{mode:'prompt',text:$('#circuit').value.trim(),goal:$('#goal').value});
    files=Bengal.files(d);top=d.name;name=d.title;kind='Logic implementation';part=d.name;
@@ -198,7 +198,7 @@ async function generate(){
   $('#tools').hidden=!!scene.rows;canvas.classList.toggle('pan',!scene.rows);
   text('#graphTitle',title);text('#part',part);text('#name',name);text('#kind',kind);text('#note',note);text('#hint',hint);
   pairs('#details',details);stats(metrics);keys(labels,colors);instructions(physical);reset();
-  $('#reference').hidden=key!=='soc';$('#exports').hidden=false;
+  $('#evidence').hidden=$('#reference').hidden=key!=='soc';$('#exports').hidden=false;
   $('#spice').hidden=!files[key+'.cir'];$('#spice').disabled=false;text('#spice','Run ngspice');
   for(const id of ['#results','#explain','#review'])$(id).classList.remove('dim');
   if(checks)pairs('#matrix',Object.keys(checks).map(k=>[k,'Pending']))
