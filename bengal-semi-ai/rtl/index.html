@@ -30,7 +30,7 @@
 </section>
 </div><section id="notes" hidden></section>
 <section class="panel trace" hidden id="trace"><div class="sectionHead"><span data-icon="pulse">Signal timing</span><button class="link" id="replay">Replay this edge</button></div><div class="inner"><label>Model cycle <input id="frame" type="range" min="1" value="1"><output id="position"></output></label><div id="wave"></div><p class="hint">Generated test sequence · sample after rising edge. Replay sets the schematic to the highlighted cycle. Export the ZIP to check the RTL in a simulator.</p></div></section>
-<div class="transfer"><button id="toPortfolio" class="link" data-icon="file">Create portfolio report →</button><span id="feedback" role="status"></span></div>
+<div class="transfer" style="flex-wrap:wrap;gap:12px"><button id="toFlow" class="link">Implement design →</button><button id="toPortfolio" class="link" data-icon="file">Create portfolio report →</button><span id="feedback" role="status"></span></div>
 <div id="physicalLink"><button class="link" id="openphysical" data-icon="layers">Explore routed layouts</button><span>4 GDSII examples · Nangate45</span></div>
 <footer><span data-icon="chip">Bengal Semi AI &nbsp; / &nbsp; v0.3</span><span>Local RTL generation · Clocked & combinational</span></footer>
 </main>
@@ -54,5 +54,5 @@
 </div></div>
 <p class="hint">28 × 28 µm die. Timing uses extracted parasitics at the typical corner with a 1 ns budget. Power uses assumed activity. The area metric excludes filler cells. Formal checks cover the routed logic. No transistor LVS or fabrication signoff.</p>
 </div></dialog>
-<script src="assist.js"></script><script src="clock.js"></script><script src="projects.js?v=3"></script><script src="engine.js?v=3"></script><script src="diagram.js?v=3"></script><script src="app.js?v=3"></script><script src="physical.js"></script>
+<script src="assist.js"></script><script src="clock.js"></script><script src="projects.js?v=3"></script><script src="engine.js?v=3"></script><script src="diagram.js?v=3"></script><script src="app.js?v=4"></script><script src="physical.js"></script>
 </body></html>

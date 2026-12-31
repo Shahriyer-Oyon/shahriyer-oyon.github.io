@@ -1,0 +1,12 @@
+{
+ "Route geometry":"route__drc_errors",
+ "Magic DRC":"magic__drc_error__count",
+ "KLayout DRC":"klayout__drc_error__count",
+ "Illegal overlap":"magic__illegal_overlap__count",
+ "Netgen LVS":"design__lvs_error__count",
+ "Critical disconnected pins":"design__critical_disconnected_pin__count",
+ "Setup violations":"timing__setup_vio__count",
+ "Hold violations":"timing__hold_vio__count",
+ "Max slew violations":"design__max_slew_violation__count",
+ "Max capacitance violations":"design__max_cap_violation__count"
+}

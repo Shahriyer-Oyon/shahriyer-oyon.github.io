@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip Design Studio | Bengal Semi AI</title>
+<meta name="description" content="Map a logic block to SKY130, inspect a routed Delta-8 processor core, test scan vectors and explore analog models in Bengal Semi AI.">
+<link rel="canonical" href="https://shahriyer-oyon.github.io/bengal-semi-ai/flow/">
+<link rel="icon" href="../bengal-mark.webp"><link rel="stylesheet" href="studio.css">
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="../"><img src="../bengal-mark.webp" alt="" width="42" height="40">Bengal Semi</a>
+<nav><a href="../ai.html">Bengal Semi AI</a><a href="../rtl/">RTL designer</a><a href="../platform/">Layout library</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="eyebrow">Bengal Semi AI &nbsp; / &nbsp; Engineering</p><h1>Chip Design Studio</h1></div><a href="#review" class="guide">Implementation guide ↓</a></div>
+<div class="tabs" id="tabs"><button data-mode="soc">Delta-8 SoC</button><button data-mode="logic">Digital ASIC</button><button data-mode="adc">ADC</button><button data-mode="dac">DAC</button><button data-mode="pll">PLL</button><button data-mode="rf">RF</button><button data-mode="mixer">Mixed signal</button><button data-mode="cmos">CMOS</button></div>
+<div class="bench">
+<aside><form id="setup"><div id="options"></div><button id="generate" class="primary">Run design</button><p id="error" role="alert" hidden></p></form>
+<div id="exports">
+<button id="pack">Download project ↓</button><a href="delta8.zip" id="reference" download>Routed GDSII + DEF ↓</a>
+<button id="spice" hidden>Run ngspice</button><p id="hint" class="small"></p></div></aside>
+<div id="results" aria-live="polite">
+<div class="display">
+<div class="toolbar"><div><b id="graphTitle">Loading layout…</b><span id="part"></span></div>
+<div id="tools"><button id="out" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="in" aria-label="Zoom in">+</button></div></div>
+<canvas id="graph" aria-label="Design visualization" role="img"></canvas>
+<div id="keys"></div></div>
+<div id="numbers"></div>
+</div></div>
+<section id="explain"><div><div class="eyebrow" id="kind"></div><h2 id="name"></h2><p id="note"></p></div><div id="details"></div></section>
+<section id="review"><div class="eyebrow">Implementation guide</div><h2 id="reviewTitle"></h2><div id="instructions"></div>
+<div id="reviewBox">
+<label class="upload">Load a run report <input type="file" id="report" accept=".json,application/json"></label>
+<p id="summary" role="status">No external run loaded.</p><div id="matrix"></div>
+</div></section>
+<footer><span>Research designs · No foundry release</span><a href="NOTICE.txt">SKY130 credits</a><a href="LICENSE-sky130.txt">License</a><a href="../ai-bn.html">বাংলা</a></footer>
+</main>
+<script src="../rtl/clock.js"></script><script src="../rtl/projects.js?v=3"></script><script src="../rtl/engine.js?v=3"></script>
+<script src="zip.js"></script><script src="layout.js"></script><script src="dft.js"></script><script src="signals.js"></script><script src="studio.js"></script></body></html>

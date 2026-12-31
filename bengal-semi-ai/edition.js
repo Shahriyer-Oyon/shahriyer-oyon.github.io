@@ -94,7 +94,12 @@ if($('#designer')){
   e.preventDefault()
   const msg=$('#prompt').value.trim()
   if(!msg)return $('#prompt').focus()
-  location.href='rtl/#request='+encodeURIComponent(msg)
+  const q=msg.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/বিট/g,'bit')
+  const target=[['mixer',/mixed.signal|mixer|মিক্সার/i],['adc',/\badc\b|এডিসি/i],['dac',/\bdac\b|ডিএসি/i],['pll',/\bpll\b|পিএলএল/i],['rf',/\brf\b|আরএফ/i],['cmos',/cmos|সিমস/i],['soc',/\bsoc\b|delta[ -]?8|এসওসি/i],['logic',/gds(ii)?|physical design|place and route|\bdft\b|\basic\b/i]].find(([,pattern])=>pattern.test(q))
+  if(target){
+   const brief=target[0]==='logic'?q.replace(/(with |to |for )?(gds(ii)?|physical design|place and route|\bdft\b|\basic\b)/ig,'').trim():q
+   location.href='flow/?mode='+target[0]+'#request='+encodeURIComponent(brief)
+  }else location.href='rtl/#request='+encodeURIComponent(msg)
  }
  const hz=$('#hz'),nf=$('#nf'),out=$('#ohm'),send=$('#netlist')
  const query=new URLSearchParams(location.search)

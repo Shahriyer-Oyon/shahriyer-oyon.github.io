@@ -1,0 +1,9 @@
+Copyright 2020 The SkyWater PDK Authors
+Apache-2.0. See LICENSE-sky130.txt.
+SKY130 HD source https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd
+Geometry and LEF access coordinates from sky130 1.0.0 (sky130_fd_sc_hd).
+Timing data from revision ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1.
+Changes by Bengal Semi: subset of standard cell structures repacked into hd.gds,
+combinational TT 25 C 1.8 V arc data extracted into arcs.json, limited Liberty
+converted for mapping, and new top-level placement and wiring. No endorsement.
+All layouts are experimental research outputs. No foundry signoff or warranty.

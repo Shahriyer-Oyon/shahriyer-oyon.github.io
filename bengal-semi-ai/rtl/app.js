@@ -33,7 +33,7 @@ function dirty(v=true){
  $('.opt label').textContent=clocked?'Fixed clocked architecture':'Optimization goal';
  $('#state').textContent=v?'Edited · regenerate to update':'Design generated';
  $('#state').classList.toggle('dirty',v);$('#export').disabled=v;
- $('#toPortfolio').disabled=v;$('.right').classList.toggle('outdated',v);$('.right').inert=v;$('#notes').hidden=true;$('#trace').hidden=true;
+ $('#toFlow').disabled=v;$('#toPortfolio').disabled=v;$('.right').classList.toggle('outdated',v);$('.right').inert=v;$('#notes').hidden=true;$('#trace').hidden=true;
  $('#feedback').textContent='';$('#error').hidden=true;$('#viewer').classList.toggle('old',v);
  if(design)$('#title').textContent=design.title+(v?' · Previous':'')
 }
@@ -231,6 +231,11 @@ function timing(){
   switchTab('schematic');signals();$('#schematic').scrollIntoView({block:'center'});
  }
 }
+$('#toFlow').onclick=()=>{
+ if(!design)return;
+ try{sessionStorage.setItem('bs-flow',JSON.stringify(spec()));location.assign('../flow/?mode=logic#import=1')}
+ catch{if(mode==='prompt')location.assign('../flow/?mode=logic#request='+encodeURIComponent($('#request').value));else $('#feedback').textContent='Allow session storage to transfer your design.'}
+};
 $('#toPortfolio').onclick=()=>{
  const d=design;
  const draft={
