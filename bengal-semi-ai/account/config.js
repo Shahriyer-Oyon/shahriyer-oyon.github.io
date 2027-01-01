@@ -1,8 +1,12 @@
-// Browser-visible values only. Enable a provider after configuring it in Supabase Auth.
+// Browser-visible configuration only. Discover providers from Supabase Auth.
+// Enable email links after saving both redirects. Clear teamMail once public SMTP works.
 window.BengalCloud = Object.freeze({
-  url: '',
-  publishableKey: '',
-  email: false,
+  url: 'https://xdknjiwggltzcygqsxpa.supabase.co',
+  publishableKey: 'sb_publishable_c3lVP9xG-N8kxeKLrpuI0Q_1uizyWGA',
+  discover: true,
+  emailLinks: false,
+  teamMail: true,
+  email: true,
   google: false,
   github: false
 })
