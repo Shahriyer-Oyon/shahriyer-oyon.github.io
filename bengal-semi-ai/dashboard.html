@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My dashboard | Bengal Semi</title>
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Resume a lab, review saved circuits and see your Bengal Semi Academy badges.">
+<link rel="canonical" href="https://shahriyer-oyon.github.io/bengal-semi-ai/dashboard.html"><link rel="icon" href="bengal-mark.webp">
+<link rel="stylesheet" href="edition.css?v=3"><link rel="stylesheet" href="motion.css">
+
+<link rel="stylesheet" href="account/dashboard.css">
+<link rel="stylesheet" href="account/nav.css"><script src="account/config.js"></script><script src="account/workspace.js"></script><script defer src="edition.js?v=6"></script>
+<script defer src="account/dashboard.js"></script><script defer src="account/account.js"></script>
+</head><body class="pg-dashboard">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap"><a href="./" class="logo"><img src="bengal-mark.webp" alt="" width="50" height="46"><b>Bengal Semi</b></a><nav id="nav"><div class="navset"><a href="company.html">Company</a><button aria-label="Company menu" aria-expanded="false" aria-controls="sub-company"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="drop" hidden id="sub-company"><a href="company.html">About Bengal Semi</a><a href="company.html#founder">Founder</a><a href="research.html">Research</a><a href="technology.html">Technology</a><a href="resources.html">Resources</a></div></div><a href="academy.html">Academy</a><div class="navset"><a href="labs.html">Labs</a><button aria-label="Labs menu" aria-expanded="false" aria-controls="sub-labs"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="drop" hidden id="sub-labs"><a href="labs.html">About our labs</a><a href="lab/">Silicon Lab</a><a href="manual.html">Lab manuals</a><a href="rtl/">RTL Studio</a><a href="platform/">Layout Explorer</a><a href="verification.html">Physical verification</a></div></div><a href="ai.html">Bengal Semi AI</a><a href="portfolio.html">Portfolio</a><a href="careers.html">Careers</a><a class="phone" href="contact.html">Contact us <svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+<div class="tools"><a id="language" lang="bn" href="dashboard-bn.html"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20"/></svg> বাংলা</a><a class="account-nav" aria-label="Dashboard" title="Dashboard" href="dashboard.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="9" r="3.1"/><path d="M5.1 19.2c2.1-6.2 11.7-6.2 13.8 0"/></svg><span>Dashboard</span></a><a class="contact" href="contact.html">Contact us<svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></div></header>
+<main id="main">
+<div class="dash-top"><div class="wrap"><div><div class="kicker" id="level-label">Bengal Semi Academy</div>
+<h1 id="who">My dashboard</h1>
+<p id="next"></p>
+<div class="dash-actions"><a class="btn" href="lab/" id="resume">Start lab</a><button type="button" class="ghost" id="auth-open">Sign in</button></div></div>
+<div id="ring"><div><b id="count">0</b><span>of 16 labs</span></div></div></div></div>
+<div class="account-strip"><div class="wrap dash-actions"><span role="status" id="cloud-state"></span>
+<button class="text-action" id="sync" hidden>Sync now</button>
+<button class="text-action" id="bring" hidden>Import guest work</button>
+<button class="text-action" id="backup">Download backup ↓</button>
+<button class="text-action" id="restore">Restore backup ↑</button><input type="file" id="backup-file" hidden accept="application/json,.json"><span id="restored" role="status"></span>
+<a class="text-action" href="#settings">Preferences</a>
+<div id="resolve" hidden><button class="text-action" data-mode="remote">Keep cloud version</button><button class="text-action" data-mode="overwrite">Keep this tab’s version</button></div>
+</div></div>
+<div class="wrap dash-main">
+<h2>Academy badges</h2><p>Mark a lab complete in Silicon Lab to count it toward your next badge. Each lab counts once.</p>
+<ol id="medals"></ol>
+<div class="dash-grid">
+<div class="dash-box"><h2>Lab progress</h2><div id="labs-list"></div></div>
+<div>
+<div class="dash-box"><h2>Saved designs</h2><div id="designs"></div><a class="link" href="rtl/">RTL Studio ↗</a><a class="link" href="flow/">Chip Design Studio ↗</a></div>
+<div class="dash-box"><h2>Portfolio</h2><div id="reports"></div><a class="link" href="portfolio.html#editor">Open portfolio →</a></div>
+<div class="dash-box" id="settings"><h2>Preferences</h2>
+<p id="save-note"></p>
+<form class="dash-profile" id="preferences">
+<label>Display name<input maxlength="48" autocomplete="nickname" id="name-input"></label>
+<label>Lab language<select id="pref-lang"><option value="en">English</option><option value="bn">বাংলা</option><option value="de">Deutsch</option></select></label>
+<button class="btn">Save</button></form><small role="status" id="pref-notice"></small></div>
+</div></div>
+</div></main>
+<dialog id="identity" aria-labelledby="identity-title"><div class="kicker">Bengal Semi</div><button id="identity-close" aria-label="Close">×</button><h2 id="identity-title"></h2>
+<p id="identity-info" role="status"></p><form id="identity-form"></form><small><a class="text-action" href="resources.html#terms">Privacy and terms</a></small></dialog>
+<script>window.courseLabels=["8-bit saturating ALU", "Priority encoder and arbiter", "Sensor register bank", "Saturating event counter", "Ready/valid pipeline", "Synchronous FIFO", "Clock domain crossing", "Alert qualification FSM", "Two-tap sensor filter", "APB configuration register", "Formal comparator proof", "Seeded RTL regression", "Standard cell mapping", "Setup and hold analysis", "Streaming alert core", "EdgeSense sensor processor"]</script>
+<footer><div class="wrap"><div class="foot"><div><a href="./" class="logo"><img src="bengal-mark.webp" alt="" width="50" height="46"><b>Bengal Semi</b></a><p>Independent semiconductor research and education in Bangladesh.</p><a class="link" href="contact.html">Contact us<svg aria-hidden="true" class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div><b>Company</b><a href="company.html">About Bengal Semi</a><a href="company.html#founder">Founder</a><a href="research.html">Research</a><a href="technology.html">Technology</a><a href="resources.html">Resources</a></div><div><b>Our work</b><a href="academy.html">Bengal Semi Academy</a><a href="labs.html">Bengal Semi Labs</a><a href="ai.html">Bengal Semi AI</a><a href="portfolio.html">Bengal Semi Portfolio</a><a href="careers.html">Bengal Semi Careers</a></div><div><b>Engineering tools</b><a href="lab/">Silicon Lab</a><a href="manual.html">Lab manuals</a><a href="rtl/">RTL Studio</a><a href="platform/">Layout Explorer</a><a href="verification.html">Physical verification</a><a href="https://github.com/Shahriyer-Oyon/shahriyer-oyon.github.io/tree/main/bengal-semi-ai">GitHub ↗</a></div></div><div class="legal">© 2026 Bengal Semi<a href="resources.html#terms">Privacy & terms</a><button id="theme" aria-label="Toggle theme">◐</button></div></div></footer></body></html>

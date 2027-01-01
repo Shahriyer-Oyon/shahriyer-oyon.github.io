@@ -1,0 +1,82 @@
+body.pg-dashboard{background:var(--tint)}
+.dash-top{background:radial-gradient(ellipse at 86% 28%,#153b59,transparent 58%),linear-gradient(110deg,#061328,#07172d);color:white;position:relative;overflow:hidden}
+.dash-top:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#9bceff42 1px, transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(90deg,transparent 29%,black)}
+.dash-top>.wrap,.dash-title,.dash-actions,.dash-grid,.dash-profile{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.dash-top>.wrap{position:relative;min-height:320px;padding-block:clamp(44px,4vw,86px)}
+.dash-top h1{font-size:clamp(36px,4.2vw,64px);overflow-wrap:anywhere;letter-spacing:-.043em}
+.dash-top .kicker{color:var(--gold)}
+.dash-top p{color:#d5dfec;font-size:17px}
+.dash-top .btn,.dash-top .ghost{min-height:46px;padding:10px 20px}
+.dash-top .ghost{border-radius:4px;color:#fff}
+.dash-top .ghost:hover{color:#091d39}
+.dash-actions{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+#ring{width:clamp(160px,16vw,236px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#ffc260 var(--deg),#45617d 0);padding:9px;flex-shrink:0;position:relative;margin-right:8%}
+#ring:after{content:"";position:absolute;inset:-15px;background:repeating-conic-gradient(#87adc8 0 1deg,transparent 1deg 6deg);mask-image:radial-gradient(circle,transparent 65.8%,black 66%);border-radius:50%}
+#ring>div{height:100%;border-radius:50%;background:#081b33;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#e0eaf8;font-weight:600;line-height:1.35}
+#count{font-size:clamp(46px,4.4vw,72px);letter-spacing:-.06em;color:white}
+.account-strip{background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.account-strip .wrap{padding-block:16px;flex-wrap:wrap;gap:6px 24px}
+#cloud-state{color:var(--ink);font-weight:600}
+#cloud-state:before{content:"";display:inline-block;background:var(--accent);border-radius:50%;margin:0 10px 2px 0;width:8px;height:8px}
+.text-action,.switch{font-weight:600;font-size:14px;cursor:pointer;color:var(--accent);line-height:1.6}
+.text-action:hover,.switch:hover{text-decoration:underline}
+#resolve{display:flex;gap:24px;flex-wrap:wrap}
+.dash-main{padding:48px 0 72px}
+.dash-main h2{font-size:clamp(25px,2.1vw,36px);margin-bottom:10px}
+.dash-main p{font-size:15px;line-height:1.65}
+#medals{display:grid;grid-template-columns:repeat(5,1fr);margin:24px 0 40px;list-style:none;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#medals li{text-align:center;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,2vw,38px) 8px;line-height:1.4;gap:4px;position:relative}
+#medals li+li:before{content:"";width:1px;left:0;top:17%;height:66%;background:var(--line);position:absolute}
+.medal{width:min(78%,138px);display:block;filter:drop-shadow(0 6px 4px #001c3d25);margin:0 0 14px}
+.locked .medal{filter:drop-shadow(0 5px 4px #10244822) saturate(.72);opacity:.85}
+.earned .medal{filter:drop-shadow(0 6px 7px #c0853655)}
+#medals strong{font-size:clamp(15px,1.3vw,20px);letter-spacing:-.03em}
+#medals small,#medals span{font-size:13px;color:var(--sub)}
+#medals .earned small{color:var(--accent);font-weight:700}
+.dash-grid{display:grid;grid-template-columns:1.04fr 1fr;align-items:start}
+.dash-box{padding:clamp(18px,2.2vw,36px);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:0;margin-bottom:24px}
+.lesson{display:flex;gap:14px;align-items:center;font-size:15px;border-bottom:1px solid var(--line);padding:14px 0}
+.lesson:hover{color:var(--accent)}
+.lesson b{background:var(--tint);display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;font-size:14px}
+.lesson b.complete{background:#d2f3e7;color:#125541}
+.lesson small{margin-left:auto;text-align:right;color:var(--sub)}
+.dash-box .link{margin:0 12px 0 0}
+.dash-box details{background:none;border:none;border-top:1px solid var(--line);padding:16px 0;overflow-wrap:anywhere}
+.dash-box summary{font-size:16px;font-weight:600}
+.dash-box details .text-action{margin-right:15px}
+.dash-box pre{max-height:300px;overflow:auto;background:#081a35;color:#e1eeff;font:13px/1.6 monospace;padding:14px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dash-grid>div{min-width:0}
+.dash-profile{align-items:flex-end;gap:14px;flex-wrap:wrap}
+.dash-profile label{flex:1;min-width:135px}
+.dash-profile :is(select,input),#identity input{display:block;font-size:16px;color:var(--ink);background:var(--panel);padding:11px;width:100%;height:47px;border:1px solid var(--line);border-radius:4px;margin-top:8px}
+.dash-profile .btn{min-height:47px;padding:9px 16px}
+#identity{width:min(92%,460px);border:none;background:var(--panel);color:var(--ink);border-radius:10px;padding:34px;box-shadow:0 30px 120px #020d2099}
+#identity::backdrop{background:#041323b5;backdrop-filter:blur(4px)}
+#identity-title{font-size:30px}
+#identity-close{position:absolute;right:13px;top:9px;font-size:26px;width:40px;height:40px}
+#identity-info{font-size:15px;color:var(--sub)}
+#identity-form{display:grid;gap:11px}#identity-form label{margin:0}
+.oauth{border:1px solid var(--line);padding:10px 15px;border-radius:4px;font-weight:600}
+.oauth:hover{background:var(--tint)}
+.or{text-align:center;font-size:14px;color:var(--sub)}
+#identity small{display:block;margin-top:20px;color:var(--sub);text-align:center}
+@media(max-width:850px){.dash-grid{display:block}#ring{margin-right:4%}#medals{grid-template-columns:repeat(3,1fr)}#medals li:nth-child(4):before{display:none}}
+@media(max-width:600px){
+ .dash-top>.wrap{padding:36px 0;display:block;min-height:0}
+ #ring{position:absolute;top:54px;right:5px;width:81px;padding:4px;margin:0}#ring:after{inset:-7px}
+ #ring>div{font-size:10px}#count{font-size:26px}
+ .dash-top p{font-size:14px;margin-bottom:22px}
+ .dash-top :is(p,h1,.kicker){max-width:calc(100% - 99px)}
+ .dash-top h1{font-size:30px}
+ .dash-actions{gap:9px}
+ .dash-top .btn,.dash-top .ghost{padding:9px 13px;font-size:14px}
+ .dash-main{padding-top:29px}
+ #medals{grid-template-columns:repeat(2,1fr);margin-bottom:22px}
+ #medals li:before{display:none}#medals li:last-child{grid-column:span 2}
+ .medal{max-width:102px;margin-bottom:5px}
+ .dash-box{margin-bottom:18px}
+ .lesson{font-size:14px;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){.medal{transition:transform .32s ease}#medals li:hover .medal{transform:translateY(-5px) rotate(4deg)}}
+
+#restored:empty{display:none}

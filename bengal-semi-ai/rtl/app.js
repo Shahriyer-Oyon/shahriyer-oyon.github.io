@@ -33,7 +33,7 @@ function dirty(v=true){
  $('.opt label').textContent=clocked?'Fixed clocked architecture':'Optimization goal';
  $('#state').textContent=v?'Edited · regenerate to update':'Design generated';
  $('#state').classList.toggle('dirty',v);$('#export').disabled=v;
- $('#toFlow').disabled=v;$('#toPortfolio').disabled=v;$('.right').classList.toggle('outdated',v);$('.right').inert=v;$('#notes').hidden=true;$('#trace').hidden=true;
+ $('#save-rtl').disabled=v;$('#toFlow').disabled=v;$('#toPortfolio').disabled=v;$('.right').classList.toggle('outdated',v);$('.right').inert=v;$('#notes').hidden=true;$('#trace').hidden=true;
  $('#feedback').textContent='';$('#error').hidden=true;$('#viewer').classList.toggle('old',v);
  if(design)$('#title').textContent=design.title+(v?' · Previous':'')
 }
@@ -257,4 +257,12 @@ if(requestFromLink){
  dirty();
  if(requestFromLink.length<=400)generate(false);
  else{$('#error').textContent='Use at most 400 characters.';$('#error').hidden=false}
+}
+
+$('#save-rtl').onclick=()=>{
+ if(!design||$('#export').disabled)return
+ try{
+  BS.saveDesign({source:'RTL Studio',name:design.title,code:files['design.v'],filename:'design.v',bench:files['tb.sv'],vectors:files['vectors.csv'],result:$('#metrics').innerText+'\n'+$('#passed').innerText+' · Browser reference tests'})
+  $('#feedback').textContent='Saved to Dashboard.'
+ }catch{$('#feedback').textContent='Could not save this design. Export a ZIP instead.'}
 }

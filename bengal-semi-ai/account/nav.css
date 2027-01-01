@@ -1,0 +1,15 @@
+header .account-nav{display:inline-flex;align-items:center;gap:8px;line-height:1;text-decoration:none;font-size:14px;color:#fff;white-space:nowrap;letter-spacing:0;font-weight:500;min-height:34px}
+header .account-nav svg{width:21px;height:21px;flex-shrink:0}
+header .account-nav:hover,header .account-nav[aria-current]{color:#ffcb77}
+header .account-nav:focus-visible{outline:2px solid #ffc359;outline-offset:3px}
+#save-rtl:disabled{opacity:.5}
+#save-flow,#saved-flow{grid-column:1/-1}
+#saved-flow{font-size:13px;color:var(--ink)}
+.dash-profile label{margin-bottom:0}
+@media(min-width:1021px) and (max-width:1399px){header .account-nav span{display:none}header .tools{gap:14px}header #nav{gap:14px}}
+@media(min-width:1021px) and (max-width:1150px){header .tools .contact{display:none}header #nav .phone{display:flex!important}}
+@media(max-width:750px){header .account-nav span{display:none}header .tools{gap:12px}header #language svg{display:none}header .tools .contact{display:none}}
+@media(max-width:420px){header .tools{gap:9px}header .account-nav{min-width:24px;justify-content:center}header .logo{gap:5px}}
+@media(max-width:370px){header .wrap{gap:7px}.notebook header{gap:8px}.notebook #lang{padding-inline:6px}.notebook #home{font-size:16px;gap:6px}}
+@media(max-width:340px){header .logo img{width:30px}header .logo b{font-size:16px}header .tools{gap:7px}}
+

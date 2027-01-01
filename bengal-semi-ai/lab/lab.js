@@ -2,19 +2,29 @@
 const $=q=>document.querySelector(q),lang=$('#lang'),pick=$('#pick'),url=new URL(location.href);
 const tr=(a,b,c)=>[a,b,c][lang.selectedIndex],pad=x=>String(x).padStart(2,'0');
 let pref,storeOK=true,book={},key='bs-silicon-v1';
-try{pref=localStorage.getItem('bs-language');book=JSON.parse(localStorage.getItem(key))||{}}catch{storeOK=false}
+try{pref=BS.store.getItem('bs-language');book=JSON.parse(BS.store.getItem(key))||{}}catch{storeOK=false}
 lang.value=[url.searchParams.get('lang'),pref,document.referrer.includes('-bn.html')?'bn':'en'].find(x=>['bn','de','en'].includes(x));
 const download=(file,body)=>{
  const link=document.createElement('a');link.download=file;link.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 };
 function notice(){
+ if(BS.owner&&storeOK){
+  const messages={
+   synced:tr('Saved to your account.','অ্যাকাউন্টে সেভ হয়েছে।','Im Konto gespeichert.'),
+   pending:tr('Waiting to sync…','সিঙ্কের অপেক্ষায়…','Ausstehend…'),
+   syncing:tr('Syncing…','সিঙ্ক হচ্ছে…','Synchronisierung…')
+  }
+  $('#notice').textContent=messages[BS.state]||tr('Unsynced. Keep this tab open and visit Dashboard.','সিঙ্ক হয়নি। একই ট্যাবে ড্যাশবোর্ড দেখুন।','Nicht synchronisiert. Dashboard in diesem Tab öffnen.')
+  return
+ }
  $('#notice').textContent=storeOK?tr('Saved in this browser only. Export before clearing site data or using another device.','শুধু এই ব্রাউজারে সংরক্ষিত। ডেটা মুছলে বা ডিভাইস বদলালে কাজ হারাতে পারো। আগে ডাউনলোড করো।','Nur in diesem Browser gespeichert. Vor Gerätewechsel oder Löschen der Daten exportieren.'):tr('Storage unavailable. Download your work before leaving.','সংরক্ষণ করা যাচ্ছে না। বের হওয়ার আগে কাজ ডাউনলোড করো।','Speichern nicht möglich. Vor dem Verlassen herunterladen.')
 }
-function save(id){try{const current=JSON.parse(localStorage.getItem(key))||{};current[id]=book[id];book=current;localStorage.setItem(key,JSON.stringify(book));storeOK=true}catch{storeOK=false}notice()}
+function save(id){try{const current=JSON.parse(BS.store.getItem(key))||{};current[id]=book[id];book=current;BS.store.setItem(key,JSON.stringify(book));storeOK=true}catch{storeOK=false}notice()}
+document.addEventListener('bs-sync',()=>{if($('#notice'))notice()})
 function render(){
  const l=lang.selectedIndex,t=ui[l],bn=l===1,part=location.hash.slice(1),portfolio=part==='portfolio',id=Number(part)>=1&&Number(part)<=16&&Number.isInteger(+part)?+part:1;
  const path='../manual.html?lang='+lang.value,port=tr('My notebook','আমার খাতা','Mein Laborbuch'),title=k=>data[k-1][l+1][0];
- document.documentElement.lang=lang.value;document.title='Silicon Lab · '+(portfolio?port:title(id))+' | Bengal Semi';
+ $('.account-nav').href=bn?'../dashboard-bn.html':'../dashboard.html';document.documentElement.lang=lang.value;document.title='Silicon Lab · '+(portfolio?port:title(id))+' | Bengal Semi';
  $('#home').href=bn?'../index-bn.html':'../index.html';$('#back').href=bn?'../academy-bn.html':'../academy.html';$('#back').textContent='← Bengal Semi Academy';
  $('#label').textContent='SILICON LAB   /   16';
  const items=data.map((d,k)=>[k+1,title(k+1)]);items.unshift(['portfolio',port]);
@@ -31,7 +41,7 @@ function render(){
  <footer><a class="launch" href="../portfolio${bn?'-bn':''}.html#editor">${tr('Create report','রিপোর্ট তৈরি করুন','Bericht erstellen')}</a><a class="launch" href="#1">${t[9]} 01 →</a>${ids.length?'<button id="export">'+tr('Export notebook','খাতা ডাউনলোড','Laborbuch exportieren')+'</button>':''}</footer></div>`;
  notice();if(ids.length)$('#export').onclick=()=>download('silicon-notebook.json',JSON.stringify(ids.map(k=>({lab:k,module:data[k-1][0][0],...book[k],expected:model(k).trace(book[k].rows)})),null,2));return
  }
- const m=model(id),mod=data[id-1][0][0],d=book[id]||{rows:m.demo.map(r=>[...r]),code:m.starter(mod),notes:'',done:false},[name,goal,a,b,why]=data[id-1][l+1];
+ const m=model(id);if(book[id]&&(!BS.validLab(book[id])||book[id].rows.some(r=>r.length!==m.inputs.length)))delete book[id];const mod=data[id-1][0][0],d=book[id]||{rows:m.demo.map(r=>[...r]),code:m.starter(mod),notes:'',done:false},[name,goal,a,b,why]=data[id-1][l+1];
  const text=tr('Reference model','রেফারেন্স মডেল','Referenzmodell');
  $('main').innerHTML=`<div class="hero"><div class="tag">SILICON LAB &nbsp; / &nbsp; ${pad(id)} &nbsp; · &nbsp; ${mod}</div><h1>${name}</h1><p>${goal}</p></div>
  <div class="body">${bar}<h2>${text}</h2><p>${tr('Edit decimal inputs to update the expected outputs. This model does not execute your Verilog.','দশমিক ইনপুট বদলে প্রত্যাশিত ফল দেখো। এই মডেল তোমার Verilog কোড চালায় না।','Ändere die Dezimalwerte für die Sollwerte. Das Modell führt deinen Verilog-Code nicht aus.')}</p>
@@ -55,7 +65,7 @@ function render(){
  document.querySelectorAll('tbody tr').forEach((row,i)=>row.querySelectorAll('td.out').forEach((cell,j)=>cell.textContent=bad?'?':result[i][j]??'—'))
  }
  function table(){
- $('tbody').innerHTML=d.rows.map((r,i)=>`<tr><th>${i+1}</th>${m.inputs.map(({name,min,max},k)=>`<td><input aria-label="${name} [${i+1}]" type="number" min="${min}" max="${max}" value="${r[k]}" required></td>`).join('')}${m.outputs.map(()=>'<td class="out"></td>').join('')}</tr>`).join('');
+ $('tbody').innerHTML=d.rows.map((r,i)=>`<tr><th>${i+1}</th>${m.inputs.map(({name,min,max},k)=>`<td><input aria-label="${name} [${i+1}]" type="number" min="${min}" max="${max}" value="${Number(r[k])}" required></td>`).join('')}${m.outputs.map(()=>'<td class="out"></td>').join('')}</tr>`).join('');
  $('#del').disabled=d.rows.length===1;$('#add').disabled=d.rows.length>=512;update()
  }
  $('tbody').oninput=e=>{let el=e.target;if(el.validity.valid){let cell=el.parentElement;d.rows[cell.parentElement.sectionRowIndex][cell.cellIndex-1]=el.valueAsNumber;commit()}update()};
@@ -65,6 +75,6 @@ function render(){
  $('#v').onclick=()=>download('design.v',d.code);$('#tb').onclick=()=>download('tb.sv',m.bench(mod,d.rows));
  table();notice()
 }
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){book=JSON.parse(e.newValue);if(location.hash==='#portfolio')render()}});
-lang.onchange=()=>{try{localStorage.setItem('bs-language',lang.value)}catch{}let u=new URL(location.href);u.searchParams.set('lang',lang.value);history.replaceState(null,'',u);render()};
+window.addEventListener('storage',e=>{if(!BS.owner&&e.key===key&&e.newValue){book=JSON.parse(e.newValue);if(location.hash==='#portfolio')render()}});
+lang.onchange=()=>{try{BS.store.setItem('bs-language',lang.value)}catch{}let u=new URL(location.href);u.searchParams.set('lang',lang.value);history.replaceState(null,'',u);render()};
 pick.onchange=()=>location.hash=pick.value;onhashchange=()=>{render();scrollTo(0,0)};render();

@@ -1,0 +1,44 @@
+/* Silicon Lab illustrations */
+.half{border-radius:5px;overflow:hidden;background:radial-gradient(ellipse at 42% 52%,#143247,#07172c 68%,#041226);color:white;box-shadow:0 12px 40px #05194217}
+.half-top,.explain{display:flex;align-items:center;justify-content:space-between;margin:0 5.5%;gap:16px}
+.half-top{border-bottom:1px solid #ffffff24;font-size:clamp(10px,1vw,14px);color:#ffc96c;letter-spacing:.13em;font-weight:700;padding-block:4%}
+#sumText{color:white;font:600 clamp(14px,1.35vw,22px) monospace;letter-spacing:0}
+.half-map{position:relative;margin:0 3%}
+.sil-circuit{display:block;width:100%;font:600 16px InterBS,Arial;text-anchor:middle}
+.half-pad{position:absolute;text-align:center;width:12%;color:#aac0d7;margin-top:-3%}
+.half-pad strong{position:absolute;left:50%;bottom:105%;transform:translateX(-50%);font-size:clamp(12px,1.22vw,17px)}
+.half-pad :is(button,output){display:grid;place-items:center;aspect-ratio:1;width:100%;line-height:1;font-size:clamp(17px,2.1vw,32px);font-weight:700;color:inherit;background:#0c1e34;border:1px solid #8199ae;border-radius:50%;box-shadow:inset 0 0 0 4px #0e2238,0 0 0 4px #7294b229;margin:0;padding:0}
+.half-pad button{border-radius:23%}
+.half-pad button:hover{border-color:#fff;outline:1px solid #fff}
+.pad0,.pad1{left:4.2%}.pad2,.pad3{right:4%}
+.pad0,.pad2{top:17.3%}.pad1,.pad3{top:69%}
+.half-pad.on :is(button,output){color:#031829;background:#83e5ff;box-shadow:inset 0 0 0 3px #bcf2ff,0 0 24px #36c5ed88;border-color:#95deee}
+.half-pad.on output{background:#ffbf59;border-color:#ffbf59;box-shadow:inset 0 0 0 3px #ffda98,0 0 22px #ffb95580}
+.signal-line{color:#37526c}.signal-line.on{color:#75dfff}
+#wire2.on,#wire3.on{color:#ffbd55}.hub{fill:#7894b0}.hub.on{fill:#bcf5ff}
+.spark{display:none}.half.playing .on .spark{display:block;animation:carrier 1.55s linear infinite}
+@keyframes carrier{to{stroke-dashoffset:-278}}
+.explain{padding:3.3% 0 4%;border-top:1px solid #ffffff24;min-height:99px;color:#c4d6ec;font-size:clamp(13px,1.08vw,16px);line-height:1.55}
+.explain b{color:#fff;display:block;margin-bottom:3px}
+.motion-switch{border-radius:50%;width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;color:#fff;border:1px solid #ffffff77;background:#050d1c99;z-index:2}
+.motion-switch:hover{background:#fff;color:#0c1d32}
+.fab-field{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.wafer-class>.motion-switch{position:absolute;bottom:23px;right:max(6%,(100% - 1400px)/2)}
+.slide.wafer-class>.motion-switch{bottom:clamp(33px,2.65vw,50px);right:calc(max(6%,(100% - 1400px)/2) + 124px)}
+@media(min-width:751px){
+ .intro.wafer-class:after,.slide.bench.wafer-class:after{background:linear-gradient(90deg,#030d1c 12%,#030f22eb 34%,#06122a91 48%,transparent 65%)}
+ .intro.wafer-class{min-height:clamp(445px,34vw,640px)}
+ .intro.wafer-class h1{max-width:59%}
+ .intro.wafer-class p{max-width:48%}
+}
+@media(max-width:750px){
+ .fab-field{top:auto;height:clamp(276px,74vw,385px)}
+ .intro.wafer-class:after,.slide.bench.wafer-class:after{background:linear-gradient(0deg,#030c1dd1,transparent 58px,transparent clamp(222px,57vw,293px),var(--night) clamp(275px,74vw,385px))}
+ .intro.wafer-class .wrap,.slide.wafer-class .wrap{padding-bottom:clamp(261px,69vw,372px)}
+ .slide.wafer-class>.motion-switch{left:5.5%;right:auto;bottom:22px}
+ .hero:has(.wafer-class:not([hidden])) .progress{visibility:hidden}
+ .story>.half{order:0}
+ .half-top{font-size:11px}
+}
+@media(max-width:360px){.explain{min-height:117px}.half-top{gap:4px;letter-spacing:.04em}}
+

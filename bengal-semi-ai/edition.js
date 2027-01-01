@@ -137,8 +137,8 @@ if($('#projectForm')){
   status.textContent=''
  }
  try{
-  entries=JSON.parse(localStorage.getItem(key))||[]
-  notebook=JSON.parse(localStorage.getItem('bs-silicon-v1'))||{}
+  entries=JSON.parse(BS.store.getItem(key))||[]
+  notebook=JSON.parse(BS.store.getItem('bs-silicon-v1'))||{}
  }catch{status.textContent=t('Storage unavailable. Download your report.','সংরক্ষণ সম্ভব নয়। রিপোর্ট ডাউনলোড করুন।')}
  if(!Array.isArray(entries))entries=[]
  for(let i=1;i<=16;i++)if(notebook[i]?.edited)pick.add(new Option('Silicon Lab '+i+' · '+new Date(notebook[i].edited).toLocaleDateString(),i))
@@ -150,7 +150,7 @@ if($('#projectForm')){
   pick.value=id;el('goal').focus()
  }
  function persist(next){
-  try{localStorage.setItem(key,JSON.stringify(next));entries=next;render();return true}
+  try{BS.store.setItem(key,JSON.stringify(next));entries=next;render();return true}
   catch{status.textContent=t('Unable to save. Download a copy now.','সেভ হয়নি। কপি ডাউনলোড করুন।');return false}
  }
  function render(){
@@ -172,7 +172,7 @@ if($('#projectForm')){
   const data=read(),id=selected||String(Date.now())
   if(!data.name||!data.goal){status.textContent=t('Enter a title and a design goal.','নাম ও লক্ষ্য লিখুন।');return}
   if(persist([{...data,id},...entries.filter(a=>a.id!==id)])){
-   selected=id;status.textContent=t('Project saved in this browser.','ব্রাউজারে সেভ হয়েছে।')
+   selected=id;status.textContent=BS.owner?t('Project saved. Check sync in Dashboard.','সেভ হয়েছে। ড্যাশবোর্ডে সিঙ্ক দেখুন।'):t('Project saved in this browser.','ব্রাউজারে সেভ হয়েছে।')
   }
  }
  function report(){
@@ -192,6 +192,8 @@ if($('#projectForm')){
  }
  window.addEventListener('afterprint',()=>document.body.classList.remove('printing'))
  render()
+ const projectId=new URLSearchParams(location.search).get('project')
+ if(projectId)open(entries.find(v=>v.id===projectId))
  if(location.hash==='#draft')try{
   const draft=sessionStorage.getItem('bs-design-draft')
   if(draft){open(JSON.parse(draft));document.querySelector('#editor').scrollIntoView()}

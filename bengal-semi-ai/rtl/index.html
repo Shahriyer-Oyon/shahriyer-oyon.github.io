@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate Verilog and explore circuit tests from prompts, truth tables and input examples."><title>AI Lab | Bengal Semi RTL Design Studio</title><link rel="canonical" href="https://shahriyer-oyon.github.io/bengal-semi-ai/rtl/"><link rel="stylesheet" href="../tools.css?v=3"><link rel="stylesheet" href="style.css?v=mark1"><link rel="icon" type="image/webp" href="../bengal-mark.webp"><link rel="apple-touch-icon" href="../bengal-mark.webp"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate Verilog and explore circuit tests from prompts, truth tables and input examples."><title>AI Lab | Bengal Semi RTL Design Studio</title><link rel="canonical" href="https://shahriyer-oyon.github.io/bengal-semi-ai/rtl/"><link rel="stylesheet" href="../tools.css?v=3"><link rel="stylesheet" href="style.css?v=mark1"><link rel="icon" type="image/webp" href="../bengal-mark.webp"><link rel="apple-touch-icon" href="../bengal-mark.webp"><link rel="stylesheet" href="../account/nav.css"><script src="../account/config.js"></script><script src="../account/workspace.js"></script></head>
 <body class="studio">
 <header><div class="wrap top"><a class="brand" href="../" aria-label="Bengal Semi home"><img src="../bengal-mark.webp" width="46" height="46" alt=""><span>Bengal Semi AI</span></a><i class="divide"></i><span class="crumb">AI Lab</span><div class="push"></div><button id="gallery" data-icon="layers" class="quiet">Layouts</button><button id="guide" class="quiet" data-icon="book">Guide</button><button class="btn" id="export" data-icon="download">Export ZIP</button></div></header>
-<main class="wrap"><p class="crumbs"><a href="../ai.html">About Bengal Semi AI</a> · <a href="../labs.html#projects">Projects</a> · <a href="../ai.html#analog">Analog lab</a> · <a href="../platform/">INT4 layouts</a> · <a href="../NOTICE.txt">Nangate library notice</a> · <a href="../academy.html">Academy</a> · <a href="../resources-bn.html">বাংলা সহায়িকা</a></p>
+<main class="wrap"><p class="crumbs"><a href="../dashboard.html">Dashboard</a> · <a href="../ai.html">About Bengal Semi AI</a> · <a href="../labs.html#projects">Projects</a> · <a href="../ai.html#analog">Analog lab</a> · <a href="../platform/">INT4 layouts</a> · <a href="../NOTICE.txt">Nangate library notice</a> · <a href="../academy.html">Academy</a> · <a href="../resources-bn.html">বাংলা সহায়িকা</a></p>
 <div class="intro"><div><h1>AI Lab</h1><p>Generate RTL and a testbench from a prompt, truth table or input examples.</p></div><div class="status" id="state" aria-live="polite"></div></div>
 <div class="grid">
 <section class="panel left"><div class="sectionHead"><span data-icon="settings">Requirements</span><button aria-label="Reset to full adder" title="Reset to full adder" class="quiet icon" id="reset" data-icon="reset"></button></div>
@@ -30,7 +30,7 @@
 </section>
 </div><section id="notes" hidden></section>
 <section class="panel trace" hidden id="trace"><div class="sectionHead"><span data-icon="pulse">Signal timing</span><button class="link" id="replay">Replay this edge</button></div><div class="inner"><label>Model cycle <input id="frame" type="range" min="1" value="1"><output id="position"></output></label><div id="wave"></div><p class="hint">Generated test sequence · sample after rising edge. Replay sets the schematic to the highlighted cycle. Export the ZIP to check the RTL in a simulator.</p></div></section>
-<div class="transfer" style="flex-wrap:wrap;gap:12px"><button id="toFlow" class="link">Implement design →</button><button id="toPortfolio" class="link" data-icon="file">Create portfolio report →</button><span id="feedback" role="status"></span></div>
+<div class="transfer" style="flex-wrap:wrap;gap:12px"><button id="save-rtl" class="link">Save design</button><button id="toFlow" class="link">Implement design →</button><button id="toPortfolio" class="link" data-icon="file">Create portfolio report →</button><span id="feedback" role="status"></span></div>
 <div id="physicalLink"><button class="link" id="openphysical" data-icon="layers">Explore routed layouts</button><span>4 GDSII examples · Nangate45</span></div>
 <footer><span data-icon="chip">Bengal Semi AI &nbsp; / &nbsp; v0.3</span><span>Local RTL generation · Clocked & combinational</span></footer>
 </main>
@@ -54,5 +54,5 @@
 </div></div>
 <p class="hint">28 × 28 µm die. Timing uses extracted parasitics at the typical corner with a 1 ns budget. Power uses assumed activity. The area metric excludes filler cells. Formal checks cover the routed logic. No transistor LVS or fabrication signoff.</p>
 </div></dialog>
-<script src="assist.js"></script><script src="clock.js"></script><script src="projects.js?v=3"></script><script src="engine.js?v=3"></script><script src="diagram.js?v=3"></script><script src="app.js?v=4"></script><script src="physical.js"></script>
+<script src="assist.js"></script><script src="clock.js"></script><script src="projects.js?v=3"></script><script src="engine.js?v=3"></script><script src="diagram.js?v=3"></script><script src="app.js?v=5"></script><script src="physical.js"></script>
 </body></html>

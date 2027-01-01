@@ -194,7 +194,7 @@ async function generate(){
    checks=JSON.parse(files['checks.json'])
   }
   if(version!==token)return;
-  project={files,top,checks};scene=view;
+  text('#saved-flow','');project={files,top,checks};scene=view;
   $('#tools').hidden=!!scene.rows;canvas.classList.toggle('pan',!scene.rows);
   text('#graphTitle',title);text('#part',part);text('#name',name);text('#kind',kind);text('#note',note);text('#hint',hint);
   pairs('#details',details);stats(metrics);keys(labels,colors);instructions(physical);reset();
@@ -248,3 +248,12 @@ if(hash.has('import')&&!imported){
  select('logic');dirty();error('This tab has no imported design. Reopen the design from RTL Studio or enter a new circuit.');$('#circuit').value=''
 }else
 select(query.get('mode')||'soc',hash.get('request')||'',imported);
+
+$('#save-flow').onclick=()=>{
+ if(!project||$('#exports').hidden)return
+ const f=project.files,name=Object.keys(f).find(n=>n==='design.v'||n.endsWith('.cir')||n==='loop.py')||'config.json'
+ try{
+  BS.saveDesign({source:'Chip Design Studio',name:$('#name').textContent,code:f[name],filename:name,bench:f['tb.sv'],vectors:f['vectors.csv']||f['sweep.csv'],result:[$('#numbers').innerText,$('#details').innerText,$('#note').innerText,f['ngspice.log']||''].join('\n')})
+  text('#saved-flow','Saved to Dashboard.')
+ }catch{text('#saved-flow','Storage full or unavailable. Download this project instead.')}
+}
