@@ -8,5 +8,5 @@ window.BengalCloud = Object.freeze({
   teamMail: true,
   email: true,
   google: false,
-  github: false
+  github: true
 })
