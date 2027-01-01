@@ -4,7 +4,7 @@ window.BengalCloud = Object.freeze({
   url: 'https://xdknjiwggltzcygqsxpa.supabase.co',
   publishableKey: 'sb_publishable_c3lVP9xG-N8kxeKLrpuI0Q_1uizyWGA',
   discover: true,
-  emailLinks: false,
+  emailLinks: true,
   teamMail: true,
   email: true,
   google: false,
